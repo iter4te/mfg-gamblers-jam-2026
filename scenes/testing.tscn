@@ -163,3 +163,6 @@ scale = Vector2(1.015625, 7.0546875)
 texture = ExtResource("1_ryjsw")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1714974369]
+
+[node name="RigidBody2D" parent="." unique_id=1245693906 instance=ExtResource("3_3dx25")]
+position = Vector2(449, -94)
