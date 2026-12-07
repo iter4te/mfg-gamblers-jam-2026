@@ -1,0 +1,2 @@
+https://godotshaders.com/shader/realistic-crt-shader/ for the crt shader
+https://forum.godotengine.org/t/the-appearance-of-text-with-animation/58567/3 for letter appearing anim of the dialogue system
