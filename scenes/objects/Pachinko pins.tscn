@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://3gr24jc2ki0r"]
+
+[ext_resource type="Texture2D" uid="uid://yej5t5pfjl53" path="res://art/pachinko pin.png" id="1_7guph"]
+[ext_resource type="Script" uid="uid://bu8gxv6jwcagb" path="res://scripts/pachinko_pins.gd" id="1_15w17"]
+[ext_resource type="AudioStream" uid="uid://cy8yflrc5ebha" path="res://assets/sounds/bell hit.mp3" id="2_n5kpk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tsy18"]
+radius = 37.054016
+
+[sub_resource type="Animation" id="Animation_n5kpk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2.3125, 2.3125)]
+}
+
+[sub_resource type="Animation" id="Animation_t4c6y"]
+resource_name = "pin collision"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667),
+"transitions": PackedFloat32Array(2.732089, 0.5358867, 1),
+"update": 0,
+"values": [Vector2(2.3125, 2.3125), Vector2(2, 2), Vector2(2.3125, 2.3125)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2qq2x"]
+_data = {
+&"RESET": SubResource("Animation_n5kpk"),
+&"pin collision": SubResource("Animation_t4c6y")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ddn70"]
+radius = 39.051247
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1600602952]
+script = ExtResource("1_15w17")
+hit_sound = ExtResource("2_n5kpk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2030175767]
+shape = SubResource("CircleShape2D_tsy18")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1979905420]
+texture_filter = 1
+scale = Vector2(2.3125, 2.3125)
+texture = ExtResource("1_7guph")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1084981215]
+libraries/ = SubResource("AnimationLibrary_2qq2x")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=434146689]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2014415134]
+shape = SubResource("CircleShape2D_ddn70")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=810974054]
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

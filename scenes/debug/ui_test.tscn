@@ -127,7 +127,7 @@ visible_characters_behavior = 1
 script = ExtResource("3_d34rd")
 
 [node name="Timer" type="Timer" parent="Viewport/DialogueTest" unique_id=465411579]
-wait_time = 0.029
+wait_time = 0.025
 one_shot = true
 autostart = true
 

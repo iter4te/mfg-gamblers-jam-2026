@@ -1,0 +1,5 @@
+extends Node
+
+#This is the general, global script; if you want to 
+#move its contents elsewhere for better organization,
+#feel free to do so.

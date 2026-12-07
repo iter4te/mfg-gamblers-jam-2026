@@ -17,6 +17,7 @@ config/icon="res://art/icon.svg"
 [autoload]
 
 DialogueTimingRules="*uid://dq1qgnpoowvgw"
+Global="*uid://wbv812as818a"
 
 [display]
 
