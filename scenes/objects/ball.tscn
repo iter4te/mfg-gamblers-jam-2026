@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://hhj3utk51e6a"]
 
-[ext_resource type="Texture2D" uid="uid://bepgqri2mrd2b" path="res://art/ball.png" id="1_itkb2"]
+[ext_resource type="Texture2D" uid="uid://bepgqri2mrd2b" path="res://assets/art/ball.png" id="1_itkb2"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_l6grw"]
 friction = 0.04

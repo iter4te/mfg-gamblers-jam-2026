@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bjvi6qorjhca7"]
+
+[ext_resource type="Shader" uid="uid://vr7q52okl8c7" path="res://assets/shaders/general_crt_shader.gdshader" id="1_lvbu0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tsy18"]
+resource_local_to_scene = true
+shader = ExtResource("1_lvbu0")
+shader_parameter/resolution = Vector2(640, 480)
+shader_parameter/scan_line_amount = 0.7230000343425
+shader_parameter/warp_amount = 0.0150000007125
+shader_parameter/noise_amount = 0.03
+shader_parameter/interference_amount = 0.222000010545
+shader_parameter/grille_amount = 0.078000003705
+shader_parameter/grille_size = 1.0
+shader_parameter/vignette_amount = 0.6
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/aberation_amount = 0.5
+shader_parameter/roll_line_amount = 0.0
+shader_parameter/roll_speed = 0.7920004176200006
+shader_parameter/scan_line_strength = -6.669999746825
+shader_parameter/pixel_strength = -1.9119999008200002
+
+[node name="Node2D" type="Node2D" unique_id=496350797]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=882645887]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=735276737]
+texture_filter = 1
+material = SubResource("ShaderMaterial_tsy18")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer" unique_id=1905732980]

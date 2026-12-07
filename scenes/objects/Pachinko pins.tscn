@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://3gr24jc2ki0r"]
 
-[ext_resource type="Texture2D" uid="uid://yej5t5pfjl53" path="res://art/pachinko pin.png" id="1_7guph"]
+[ext_resource type="Texture2D" uid="uid://yej5t5pfjl53" path="res://assets/art/pachinko pin.png" id="1_7guph"]
 [ext_resource type="Script" uid="uid://bu8gxv6jwcagb" path="res://scripts/pachinko_pins.gd" id="1_15w17"]
 [ext_resource type="AudioStream" uid="uid://cy8yflrc5ebha" path="res://assets/sounds/bell hit.mp3" id="2_n5kpk"]
 
