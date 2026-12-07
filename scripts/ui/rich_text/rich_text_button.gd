@@ -2,9 +2,13 @@
 extends MarginContainer
 
 # Hi, this is my "custom" button "node", I made it because I wanted to have RichText inside a button cause... uhhh, why not?
-# You can adjust
+# you can use this the signals for using it "like" a button
+
 
 @export var text := ""
+
+### This value is the distance between the text and the button, you can make any of this numbers higher for making the button chunkier
+### But I recommend using the Custom Minimum Size if you want to make the button taller
 @export var buttonPadding: Vector4i = Vector4i(4, 2, 4, 2)
 
 @onready var labelContainer: MarginContainer = $MarginContainer
