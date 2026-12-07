@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dpt7s7wf3s38a" path="res://scripts/performance_test.gd" id="1_nr5i2"]
 [ext_resource type="PackedScene" uid="uid://hhj3utk51e6a" path="res://scenes/objects/ball.tscn" id="2_ocwj6"]
+[ext_resource type="PackedScene" uid="uid://boeaik4xk73i3" path="res://scenes/debug/ui_test.tscn" id="4_n1q62"]
 [ext_resource type="Script" uid="uid://boq6lls4tygul" path="res://scripts/fps_tracker.gd" id="4_ocwj6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fjbtn"]
@@ -40,3 +41,16 @@ offset_bottom = -1838.844
 theme_override_font_sizes/normal_font_size = 68
 text = "FPS: "
 script = ExtResource("4_ocwj6")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1945262765]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=756446925]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TestUI" parent="CanvasLayer/Control" unique_id=751520055 instance=ExtResource("4_n1q62")]
+layout_mode = 1

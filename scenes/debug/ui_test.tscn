@@ -11,10 +11,14 @@ bg_color = Color(0.1254902, 0.1254902, 0.16078432, 0.5764706)
 [sub_resource type="Theme" id="Theme_riqys"]
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_sn0t7")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3u48e"]
+bg_color = Color(0.5734354, 0.13544664, 0.18485573, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5cguc"]
 bg_color = Color(0.67058825, 0, 0.105882354, 1)
 
 [sub_resource type="Theme" id="Theme_d34rd"]
+Button/styles/hover = SubResource("StyleBoxFlat_3u48e")
 Button/styles/normal = SubResource("StyleBoxFlat_5cguc")
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_iqe0i"]
@@ -125,15 +129,9 @@ fit_content = true
 custom_effects = [SubResource("RichTextEffect_iqe0i"), SubResource("RichTextEffect_d34rd")]
 visible_characters_behavior = 1
 script = ExtResource("3_d34rd")
-
-[node name="Timer" type="Timer" parent="Viewport/DialogueTest" unique_id=465411579]
-wait_time = 0.025
-one_shot = true
-autostart = true
+waitTime = 15.0
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Viewport/DialogueTest" unique_id=1248933280]
 stream = ExtResource("4_5cguc")
 volume_db = -20.0
 max_polyphony = 34
-
-[connection signal="timeout" from="Viewport/DialogueTest/Timer" to="Viewport/DialogueTest" method="_on_timer_timeout"]
