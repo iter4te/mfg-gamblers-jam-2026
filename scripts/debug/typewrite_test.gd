@@ -28,7 +28,6 @@ func _process(_delta: float) -> void:
 	
 	typewrite_effect.visible_characters = visible_characters
 
-
 func _on_timer_timeout() -> void:
 	if Engine.is_editor_hint(): return
 	if not timer.is_stopped(): return
