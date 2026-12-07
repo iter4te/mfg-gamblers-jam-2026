@@ -5,10 +5,12 @@ extends RichTextLabel
 # also the Timer node is giving a warning about making the time way too low
 # The typing sound comes from the game Five nights at Frickbears 3, I put it just for testing tho
 
-@onready var timer: Timer = $Timer
-@onready var timerWait = 0.015
 @onready var audio: AudioStreamPlayer = $AudioStreamPlayer
 
+@export var waitTime: float = 150
+
+var previousMul = 1.0
+var typeTime = Time.get_unix_time_from_system() * 1000
 var typewrite_effect: RichTextTypewriteEffect
 
 func _ready() -> void:
@@ -20,34 +22,41 @@ func _ready() -> void:
 	custom_effects.clear()
 	install_effect(typewrite_effect)
 	visible_characters = 0
-	timer.start()
-	
 
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint(): return
 	
+	var currentTime: float = Time.get_unix_time_from_system() * 1000
+	
+	while currentTime - typeTime >= waitTime * previousMul:
+		typeTime += waitTime * previousMul
+		previousMul = add_letter()
+	
 	typewrite_effect.visible_characters = visible_characters
 
-func _on_timer_timeout() -> void:
-	if Engine.is_editor_hint(): return
-	if not timer.is_stopped(): return
+
+func add_letter() -> float:
+	if Engine.is_editor_hint(): return 1.0
 	if visible_characters >= text.length(): 
-		return
+		return 1.0
 	
 	audio.pitch_scale = randf_range(0.9, 1.1)
 	
 	var mul = 1.0
 	var noBbcodeText = get_parsed_text()
 	var num = visible_characters - 1
+	
 	if num >= noBbcodeText.length():
-		num = noBbcodeText.length() - 1
-		print("something weird is going on: ", noBbcodeText.length(), " visible_characters: ", visible_characters)
-		return
+		return mul
+	
 	var character = noBbcodeText[num]
 	if DialogueTimingRules.charTimings.has(character):
 		mul = DialogueTimingRules.charTimings.get(character)
 	
 	audio.play()
-	timer.start(timerWait * mul)
 	visible_characters += 1
+	return mul
 	
+
+func _on_timer_timeout() -> void:
+	pass
