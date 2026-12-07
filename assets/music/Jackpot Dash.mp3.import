@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c3h864iauidx4"
+path="res://.godot/imported/Jackpot Dash.mp3-c8b65773b331be72778bcb0e6bd7bb2f.mp3str"
+
+[deps]
+
+source_file="res://assets/music/Jackpot Dash.mp3"
+dest_files=["res://.godot/imported/Jackpot Dash.mp3-c8b65773b331be72778bcb0e6bd7bb2f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
