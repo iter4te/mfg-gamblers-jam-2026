@@ -166,3 +166,18 @@ texture = ExtResource("1_ryjsw")
 
 [node name="RigidBody2D" parent="." unique_id=1245693906 instance=ExtResource("3_3dx25")]
 position = Vector2(449, -94)
+
+[node name="RigidBody2D2" parent="." unique_id=20331796 instance=ExtResource("3_3dx25")]
+position = Vector2(228, -295)
+
+[node name="RigidBody2D3" parent="." unique_id=1083274705 instance=ExtResource("3_3dx25")]
+position = Vector2(717, -276)
+
+[node name="RigidBody2D4" parent="." unique_id=682637412 instance=ExtResource("3_3dx25")]
+position = Vector2(869, -103)
+
+[node name="RigidBody2D5" parent="." unique_id=1136176038 instance=ExtResource("3_3dx25")]
+position = Vector2(419, -409)
+
+[node name="RigidBody2D6" parent="." unique_id=673414824 instance=ExtResource("3_3dx25")]
+position = Vector2(121, -139)
