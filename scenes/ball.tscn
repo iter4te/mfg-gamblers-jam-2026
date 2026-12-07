@@ -10,7 +10,6 @@ bounce = 0.34
 radius = 23.021729
 
 [node name="RigidBody2D" type="RigidBody2D" unique_id=1245693906]
-position = Vector2(552, -31)
 mass = 0.87
 physics_material_override = SubResource("PhysicsMaterial_l6grw")
 gravity_scale = 0.399

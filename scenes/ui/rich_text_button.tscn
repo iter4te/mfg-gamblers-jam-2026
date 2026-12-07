@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dfkp6uaxmvk3y"]
+
+[ext_resource type="Script" uid="uid://bylbna216xahd" path="res://scripts/ui/rich_text/rich_text_button.gd" id="1_hry2e"]
+
+[node name="MarginContainer" type="MarginContainer" unique_id=1476401096]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hry2e")
+
+[node name="Button" type="Button" parent="." unique_id=571163896]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1125050663]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer" unique_id=961328494]
+z_index = 1
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
