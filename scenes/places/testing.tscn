@@ -39,8 +39,8 @@ theme_override_constants/margin_bottom = 20
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=923616083]
 layout_mode = 2
 offset_transform_enabled = true
+offset_transform_position = Vector2(25, 5)
 theme = SubResource("Theme_tsy18")
-theme_override_constants/separation = 252
 
 [node name="Money" type="Label" parent="CanvasLayer/MarginContainer/HBoxContainer" unique_id=872972347]
 layout_mode = 2
