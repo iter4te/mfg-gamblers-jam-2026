@@ -18,7 +18,7 @@ func _ready() -> void:
 #remains on screen: the more letters there are, the longer it stays.
 
 func label_generation():
-	if write_velocity - floating_text_leght/10.0 <= 0.04:
+	if write_velocity - floating_text_leght/10.0 <= 0.06:
 		write_velocity -= floating_text_leght/10.0
 	for i in floating_text_leght:
 		$AnimationPlayer.play("floating_text_generation")

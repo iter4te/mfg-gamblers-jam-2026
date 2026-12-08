@@ -9,7 +9,7 @@ const floating_text = preload("uid://cgsd3xav46hiq")
 
 func _process(_delta: float) -> void:
 	text = "Money: " + Parsers.parse_money(Global.money)
-	if Global.money > 100 and  not is_floating_text:
+	if Global.money > 100 and  not is_floating_text or Global.money == 100 and  not is_floating_text:
 		generate_floating_text()
 		is_floating_text = true
 

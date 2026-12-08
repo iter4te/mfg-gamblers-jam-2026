@@ -14,6 +14,7 @@ default_font = SubResource("FontVariation_kri1i")
 [sub_resource type="LabelSettings" id="LabelSettings_tsy18"]
 font_size = 50
 font_color = Color(0, 0.4631186, 0.93610334, 1)
+outline_size = 7
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ddn70"]
 size = Vector2(127, 894)
@@ -213,16 +214,16 @@ offset_bottom = 21.25
 color = Color(0.44313726, 0.7490196, 1, 1)
 
 [node name="ball1" parent="." unique_id=1245693906 instance=ExtResource("4_eqclj")]
-position = Vector2(2356, -212)
+position = Vector2(2351, -590)
 
 [node name="ball2" parent="." unique_id=20331796 instance=ExtResource("4_eqclj")]
-position = Vector2(2539, -216)
+position = Vector2(2534, -594)
 
 [node name="ball3" parent="." unique_id=1136176038 instance=ExtResource("4_eqclj")]
-position = Vector2(2157, -206)
+position = Vector2(2152, -584)
 
 [node name="ball4" parent="." unique_id=673414824 instance=ExtResource("4_eqclj")]
-position = Vector2(1836, -198)
+position = Vector2(1831, -576)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1714974369]
 autoplay = true
