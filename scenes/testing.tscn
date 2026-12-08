@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://3gr24jc2ki0r" path="res://scenes/objects/Pachinko pins.tscn" id="1_nuoa6"]
 [ext_resource type="Texture2D" uid="uid://b7e06uwdvrn3c" path="res://assets/art/icon.svg" id="1_ryjsw"]
-[ext_resource type="Script" uid="uid://c123hrg7yckfc" path="res://scripts/generator.gd" id="2_l6grw"]
+[ext_resource type="Script" uid="uid://c123hrg7yckfc" path="res://scripts/gameplay/generator.gd" id="2_l6grw"]
 [ext_resource type="PackedScene" uid="uid://hhj3utk51e6a" path="res://scenes/objects/ball.tscn" id="3_3dx25"]
 [ext_resource type="PackedScene" uid="uid://bjvi6qorjhca7" path="res://scenes/ui/general_crt_shader.tscn" id="5_nuoa6"]
 [ext_resource type="Script" path="res://scenes/ui/total_points_in_game.gd" id="6_kri1i"]
