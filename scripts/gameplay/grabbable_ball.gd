@@ -7,24 +7,67 @@ extends RigidBody2D
 
 @export var maxImpulse = 900
 @export var grabbable: bool = false
+@export var waitTime: float = 0.45
+@onready var pointer: Sprite2D = Sprite2D.new()
+@onready var cooldown: Timer = Timer.new()
+@onready var raycast: RayCast2D = RayCast2D.new()
+
 
 var held: bool = false
+var bufferedHeld = false
 var storedClickPos: Vector2
 var impulseMultiplier = 1.0
 
+func _ready() -> void:
+	cooldown.one_shot = true
+	cooldown.wait_time = waitTime
+	pointer.texture = preload("uid://ct3ydkdno83er")
+	pointer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	pointer.offset.y = -15
+	raycast.target_position = position - Vector2(0, -25)
+	add_child(pointer)
+	move_child(pointer, 0)
+	add_child(cooldown)
+	add_child(raycast)
+
+
+func _process(_delta: float) -> void:
+	if not held and not bufferedHeld:
+		pointer.visible = false
+		return
+	if not cooldown.is_stopped():
+		return
+	
+	var currentClickPos: Vector2 = get_viewport().get_mouse_position()
+	var difference: Vector2 = storedClickPos - currentClickPos
+	var impulse: float = clamp(difference.length(), -maxImpulse, maxImpulse)
+	
+	# Probably this pointer texture should be replaced with something prettier
+	pointer.visible = true
+	pointer.rotation = currentClickPos.angle_to_point(storedClickPos) + PI * 0.5 - rotation
+	pointer.scale.y = impulse * 2.5 / maxImpulse
+
+
+func _physics_process(_delta: float) -> void:
+	raycast.rotation = -rotation
 
 # I don't really know if I should use this function but anyways it works rn so idk
 func _unhandled_input(event: InputEvent) -> void:
-	if not grabbable:
-		return
+	if not grabbable: return
 	
 	if event.is_action_pressed("grab") and not held:
 		grab()
-		held = true
+		held = cooldown.is_stopped()
+		bufferedHeld = not cooldown.is_stopped()
 	
-	if event.is_action_released("grab") and held:
-		release()
-		held = false
+	if event.is_action_released("grab") and (held or bufferedHeld):
+		if cooldown.is_stopped():
+			release()
+			held = false
+		
+		bufferedHeld = false
+
+
 
 func grab():
 	# When grabs it stored the mouse where is was clicked
@@ -42,6 +85,17 @@ func release():
 	# after that it limits the impulse to "maxImpulse" using the difference of earlier
 	var impulse: float = clamp(difference.length(), -maxImpulse, maxImpulse)
 	
+	var yReduction = 0.2
+	
+	if raycast.is_colliding():
+		yReduction = 0.45
+	
+	var dot = direction.dot(Vector2(0, -1))
+	var yMul = (1.0 - dot) * yReduction + yReduction
+	direction.y *= yMul
+	
+	
 	# then at last it sets the rigid body velocity to the direction and just scaled the direction with the impulse
 	linear_velocity = direction * impulse * impulseMultiplier
+	cooldown.start()
 	
