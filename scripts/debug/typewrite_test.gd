@@ -36,7 +36,6 @@ func _process(_delta: float) -> void:
 		previousMul = add_letter()
 		if visible_characters <= 1: 
 			previousMul = storedMul
-		print(previousMul)
 	
 	typewrite_effect.visible_characters = visible_characters
 
