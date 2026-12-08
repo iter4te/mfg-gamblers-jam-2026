@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://c123hrg7yckfc" path="res://scripts/gameplay/generator.gd" id="2_l6grw"]
 [ext_resource type="PackedScene" uid="uid://hhj3utk51e6a" path="res://scenes/objects/ball.tscn" id="3_3dx25"]
 [ext_resource type="PackedScene" uid="uid://bjvi6qorjhca7" path="res://scenes/ui/general_crt_shader.tscn" id="5_nuoa6"]
-[ext_resource type="Script" path="res://scenes/ui/total_points_in_game.gd" id="6_kri1i"]
+[ext_resource type="Script" uid="uid://dmjwb62fef53v" path="res://scripts/ui/total_points_in_game.gd" id="6_kri1i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ddn70"]
 size = Vector2(127, 894)
