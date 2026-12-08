@@ -7,7 +7,7 @@ const floating_text = preload("uid://cgsd3xav46hiq")
 
 #a.k.a template
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	text = "Money: " + Parsers.parse_money(Global.money)
 	if Global.money > 100 and  not is_floating_text:
 		generate_floating_text()
