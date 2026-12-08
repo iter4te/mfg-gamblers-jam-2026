@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://yej5t5pfjl53"
-path="res://.godot/imported/pachinko pin.png-5f7397d7c2eaccc4de7b7e1e38099b8c.ctex"
+uid="uid://dunmwu1wfos5i"
+path="res://.godot/imported/Pin_1_V1.png-fbc85ef2e2a92c1542a91dfa53a2c11a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/pachinko pin.png"
-dest_files=["res://.godot/imported/pachinko pin.png-5f7397d7c2eaccc4de7b7e1e38099b8c.ctex"]
+source_file="res://assets/art/Pin_1_V1.png"
+dest_files=["res://.godot/imported/Pin_1_V1.png-fbc85ef2e2a92c1542a91dfa53a2c11a.ctex"]
 
 [params]
 

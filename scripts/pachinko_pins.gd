@@ -3,6 +3,15 @@ extends StaticBody2D
 @export var hit_sound: AudioStream
 var a_sound_is_playing:bool = false
 
+func _ready() -> void:
+	var random_number:int = randi_range(1, 3)
+	if random_number == 1:
+		$Sprite2D.show()
+	if random_number == 2:
+		$Sprite2D2.show()
+	if random_number == 3:
+		$Sprite2D3.show()
+
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if not area.is_in_group("ball"):
 		return

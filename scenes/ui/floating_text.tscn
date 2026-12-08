@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cgsd3xav46hiq"]
+
+[ext_resource type="Script" uid="uid://dteu33ev182l" path="res://scripts/ui/floating_text.gd" id="1_0qskq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_i3t6u"]
+font_size = 43
+font_color = Color(0.9999997, 0.12457236, 0.08649377, 1)
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.4509804)
+shadow_offset = Vector2(-5.325, 5.54)
+
+[sub_resource type="Animation" id="Animation_x405i"]
+resource_name = "floating_text_generation"
+length = 0.16666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("floating_text:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.1),
+"transitions": PackedFloat32Array(1.6245066, 0.8122524, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-6, -6), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yr4m4"]
+_data = {
+&"floating_text_generation": SubResource("Animation_x405i")
+}
+
+[node name="Node2D" type="Node2D" unique_id=137975748]
+script = ExtResource("1_0qskq")
+
+[node name="floating_text" type="Label" parent="." unique_id=1967829126]
+offset_right = 326.0
+offset_bottom = 59.0
+text = "X67"
+label_settings = SubResource("LabelSettings_i3t6u")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1004090098]
+libraries/ = SubResource("AnimationLibrary_yr4m4")
