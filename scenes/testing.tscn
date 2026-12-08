@@ -180,6 +180,7 @@ position = Vector2(534, 656)
 zoom = Vector2(0.54, 0.54)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1714974369]
+autoplay = true
 
 [node name="Node2D" parent="." unique_id=496350797 instance=ExtResource("5_nuoa6")]
 
