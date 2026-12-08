@@ -25,9 +25,6 @@ Button/styles/normal = SubResource("StyleBoxFlat_5cguc")
 script = ExtResource("2_to7jk")
 metadata/_custom_type_script = "uid://nv6rc8vibhhl"
 
-[sub_resource type="RichTextEffect" id="RichTextEffect_d34rd"]
-script = ExtResource("2_to7jk")
-
 [node name="TestUI" type="Control" unique_id=751520055]
 layout_mode = 3
 anchors_preset = 15
@@ -126,7 +123,7 @@ theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
 text = "[typewrite][wave]Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi in risus at felis auctor aliquet. Duis mattis leo nec lorem luctus condimentum a at elit. Nam placerat est vel felis dictum, a pretium erat fringilla. Phasellus hendrerit congue est in ultrices. Ut elit felis, scelerisque et suscipit vitae, dignissim in ex. Proin eget faucibus neque, ac maximus justo. Suspendisse ac nunc mauris. Sed accumsan justo quis nunc tempus, ac euismod lectus ullamcorper. Nullam fringilla et ligula quis fermentum."
 fit_content = true
-custom_effects = [SubResource("RichTextEffect_iqe0i"), SubResource("RichTextEffect_d34rd")]
+custom_effects = [SubResource("RichTextEffect_iqe0i")]
 visible_characters_behavior = 1
 script = ExtResource("3_d34rd")
 waitTime = 15.0

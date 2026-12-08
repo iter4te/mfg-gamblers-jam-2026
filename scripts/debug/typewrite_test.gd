@@ -22,6 +22,7 @@ func _ready() -> void:
 	custom_effects.clear()
 	install_effect(typewrite_effect)
 	visible_characters = 0
+	
 
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint(): return
@@ -30,21 +31,25 @@ func _process(_delta: float) -> void:
 	
 	while currentTime - typeTime >= waitTime * previousMul:
 		typeTime += waitTime * previousMul
+		
+		var storedMul = previousMul
 		previousMul = add_letter()
+		if visible_characters <= 1: 
+			previousMul = storedMul
 	
 	typewrite_effect.visible_characters = visible_characters
 
 
 func add_letter() -> float:
 	if Engine.is_editor_hint(): return 1.0
-	if visible_characters >= text.length(): 
+	if get_visible_characters() >= get_parsed_text().length(): 
 		return 1.0
 	
 	audio.pitch_scale = randf_range(0.9, 1.1)
 	
 	var mul = 1.0
 	var noBbcodeText = get_parsed_text()
-	var num = visible_characters - 1
+	var num = get_visible_characters() - 1
 	
 	if num >= noBbcodeText.length():
 		return mul
@@ -54,7 +59,7 @@ func add_letter() -> float:
 		mul = DialogueTimingRules.charTimings.get(character)
 	
 	audio.play()
-	visible_characters += 1
+	set_visible_characters(get_visible_characters() + 1)
 	return mul
 	
 

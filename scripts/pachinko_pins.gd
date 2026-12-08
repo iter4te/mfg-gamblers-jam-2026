@@ -12,8 +12,8 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		a_sound_is_playing = true
 		var audiostreamer:AudioStreamPlayer = $AudioStreamPlayer
 		audiostreamer.stream = hit_sound
-		audiostreamer.pitch_scale = randf_range(0.67, 1)
-		audiostreamer.volume_db = randf_range(-15, -8)
+		audiostreamer.pitch_scale = randf_range(0.67, 1.1)
+		audiostreamer.volume_db = randf_range(-17, -12)
 		audiostreamer.play()
 		audiostreamer.finished.connect(func() ->void:
 						await get_tree().create_timer(0.2).timeout 
