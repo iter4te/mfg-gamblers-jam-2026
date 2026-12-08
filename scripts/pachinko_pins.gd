@@ -7,6 +7,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	if not area.is_in_group("ball"):
 		return
 	if area.is_in_group("ball") and not a_sound_is_playing:
+		Global.money += 1
 		$AnimationPlayer.play("pin collision")
 		a_sound_is_playing = true
 		var audiostreamer:AudioStreamPlayer = $AudioStreamPlayer
