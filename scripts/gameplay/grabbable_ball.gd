@@ -19,12 +19,14 @@ var storedClickPos: Vector2
 var impulseMultiplier = 1.0
 
 func _ready() -> void:
+	if not grabbable:
+		return
+	
 	cooldown.one_shot = true
 	cooldown.wait_time = waitTime
 	pointer.texture = preload("uid://ct3ydkdno83er")
 	pointer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	pointer.offset.y = -15
-	raycast.target_position = position - Vector2(0, -25)
 	add_child(pointer)
 	move_child(pointer, 0)
 	add_child(cooldown)
@@ -32,6 +34,8 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if not grabbable:
+		return
 	if not held and not bufferedHeld:
 		pointer.visible = false
 		return
