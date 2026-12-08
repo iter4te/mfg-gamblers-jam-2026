@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bepgqri2mrd2b"
-path="res://.godot/imported/ball.png-6439b124d4b2e2ac1c148438346bf149.ctex"
+uid="uid://dxdqktdt5c6jd"
+path="res://.godot/imported/robin_hood_ball_256.png-4efde19a59a8cbd023dbad289f33994b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/ball.png"
-dest_files=["res://.godot/imported/ball.png-6439b124d4b2e2ac1c148438346bf149.ctex"]
+source_file="res://assets/art/robin_hood_ball_256.png"
+dest_files=["res://.godot/imported/robin_hood_ball_256.png-4efde19a59a8cbd023dbad289f33994b.ctex"]
 
 [params]
 

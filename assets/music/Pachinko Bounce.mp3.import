@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dlug3wqdqlsub"
+path="res://.godot/imported/Pachinko Bounce.mp3-36a97f3113ee1c0240c6fe6c18a72d98.mp3str"
+
+[deps]
+
+source_file="res://assets/music/Pachinko Bounce.mp3"
+dest_files=["res://.godot/imported/Pachinko Bounce.mp3-36a97f3113ee1c0240c6fe6c18a72d98.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
