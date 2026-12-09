@@ -6,3 +6,6 @@ extends Node
 
 
 var money:int = 0
+
+func get_parsed_money() -> String:
+	return Parsers.parse_money(money)

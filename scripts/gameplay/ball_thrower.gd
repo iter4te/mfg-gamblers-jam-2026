@@ -8,7 +8,6 @@ class_name BallThrower
 @onready var currentBall: RigidBody2D = ball.instantiate()
 var held: bool = false
 var hasBall = true
-var enabled = false
 
 var storedClickPos: Vector2
 
@@ -22,7 +21,7 @@ func _ready() -> void:
 	add_child(pointer)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not hasBall: 
+	if not hasBall or not PachinkoPrototype.canThrow: 
 		return
 	
 	if event.is_action_pressed("grab") and not held:
@@ -36,7 +35,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 
 func _process(_delta: float) -> void:
-	if not held or not hasBall:
+	if not held or not hasBall or not PachinkoPrototype.canThrow:
 		pointer.visible = false
 		return
 	
@@ -49,10 +48,12 @@ func _process(_delta: float) -> void:
 	pointer.scale.y = impulse * 4.5 / stretch
 
 func grab() -> void:
+	if not PachinkoPrototype.canThrow: 
+		return
 	storedClickPos = get_viewport().get_mouse_position()
 
 func release() -> void:
-	if storedClickPos == null: 
+	if storedClickPos == null or not PachinkoPrototype.canThrow or PachinkoPrototype.remainingBalls <= 0: 
 		return
 	
 	var currentClickPos: Vector2 = get_viewport().get_mouse_position()
@@ -71,3 +72,4 @@ func release() -> void:
 	currentBall.linear_velocity = direction * impulse
 	add_child(currentBall)
 	currentBall = null
+	PachinkoPrototype.remainingBalls -= 1

@@ -7,6 +7,8 @@ class_name PachinkoPin
 @onready var audioStreamer: AudioStreamPlayer = $AudioStreamPlayer
 var sprites: Array[Sprite2D]
 var soundPlaying: bool = false
+var multiplier = 1.0
+var moneyReward = 1
 
 
 func _ready() -> void:
@@ -30,6 +32,8 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		return
 	
 	on_ball_collision()
+	var pachinkoBall: PachinkoBall = area.get_parent()
+	pachinkoBall.interactedPinAmount += 1
 	
 	animPlayer.play("pin collision")
 	soundPlaying = true
@@ -39,7 +43,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	audioStreamer.play()
 
 func on_ball_collision() -> void:
-	Global.money += 1
+	Global.money += ceil(moneyReward * multiplier)
 
 func on_finish() -> void:
 	await get_tree().create_timer(0.2).timeout 

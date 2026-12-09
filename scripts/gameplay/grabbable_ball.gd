@@ -1,4 +1,5 @@
 extends RigidBody2D
+class_name PachinkoBall
 
 # I don't reaally like how this is integrated in the Ball Script
 # Later I am going to make this mechanic separated from the main Ball Script
@@ -17,6 +18,8 @@ var held: bool = false
 var bufferedHeld = false
 var storedClickPos: Vector2
 var impulseMultiplier = 1.0
+
+var interactedPinAmount = 0
 
 func _ready() -> void:
 	var random_number:int = randi_range(1, 1000)
