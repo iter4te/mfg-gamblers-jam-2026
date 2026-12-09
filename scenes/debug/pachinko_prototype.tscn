@@ -6,9 +6,13 @@
 [ext_resource type="Script" uid="uid://dfp1k4ufxjxys" path="res://scripts/debug/value_update.gd" id="4_h5hha"]
 [ext_resource type="PackedScene" uid="uid://dfkp6uaxmvk3y" path="res://scenes/ui/rich_text_button.tscn" id="5_3rnv6"]
 [ext_resource type="Script" uid="uid://c3kvyo5dxgh6d" path="res://scripts/debug/ball_area.gd" id="6_5ojm3"]
+[ext_resource type="Script" uid="uid://dqw38qwe2gpm6" path="res://scripts/gameplay/bad_zone.gd" id="7_llhe1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
 size = Vector2(307, 177)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sn0t7"]
+size = Vector2(98, 2786.125)
 
 [node name="PachinkoPrototype" type="Node2D" unique_id=1487346751]
 script = ExtResource("1_bg25a")
@@ -16,11 +20,11 @@ script = ExtResource("1_bg25a")
 [node name="PinGenerator" parent="." unique_id=1536771558 instance=ExtResource("1_fv7ho")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1978057631]
-position = Vector2(709, 309)
-zoom = Vector2(0.435, 0.435)
+position = Vector2(726, 488)
+zoom = Vector2(0.33, 0.33)
 
 [node name="BallThrower" parent="." unique_id=1184557978 instance=ExtResource("2_fv7ho")]
-position = Vector2(669, -449)
+position = Vector2(691, -516)
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=468358143]
 offset_left = -572.0
@@ -74,14 +78,44 @@ grow_horizontal = 0
 grow_vertical = 0
 text = "Skip"
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1244156725]
-position = Vector2(-55, 931)
+[node name="GoodZone" type="Area2D" parent="." unique_id=1244156725]
+position = Vector2(58, 925)
 script = ExtResource("6_5ojm3")
-travelDistance = 1500
-speed = 3.0
+travelDistance = 1300
+speed = 2.5
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1214838539]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoodZone" unique_id=1214838539]
+shape = SubResource("RectangleShape2D_bhunq")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1692480855]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1867893320]
+position = Vector2(1545, -18)
+shape = SubResource("RectangleShape2D_sn0t7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=639920266]
+position = Vector2(-194, 47)
+shape = SubResource("RectangleShape2D_sn0t7")
+
+[node name="BadZone" type="Area2D" parent="." unique_id=1947555898]
+position = Vector2(1328, 1132)
+script = ExtResource("7_llhe1")
+travelDistance = 0
+speed = 4.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BadZone" unique_id=1872583508]
+shape = SubResource("RectangleShape2D_bhunq")
+
+[node name="BadZone2" type="Area2D" parent="." unique_id=70865861]
+position = Vector2(25, 1132)
+script = ExtResource("7_llhe1")
+travelDistance = 0
+speed = 4.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BadZone2" unique_id=1395602302]
 shape = SubResource("RectangleShape2D_bhunq")
 
 [connection signal="pressed" from="CanvasLayer/Control/MarginContainer" to="." method="_on_margin_container_pressed"]
-[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+[connection signal="body_entered" from="GoodZone" to="GoodZone" method="_on_body_entered"]
+[connection signal="body_entered" from="BadZone" to="BadZone" method="_on_body_entered"]
+[connection signal="body_entered" from="BadZone2" to="BadZone2" method="_on_body_entered"]

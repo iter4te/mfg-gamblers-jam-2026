@@ -29,7 +29,7 @@ func _process(_delta: float) -> void:
 
 func refill() -> void:
 	PachinkoPrototype.availablePlots = 4
-	PachinkoPrototype.remainingBalls = 5
+	PachinkoPrototype.remainingBalls = 1
 
 func go_to_state(state: GameState) -> void:
 	if currentState == state:

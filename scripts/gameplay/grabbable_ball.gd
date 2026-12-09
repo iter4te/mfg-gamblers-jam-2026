@@ -43,6 +43,10 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if global_position.y > 1500:
+		queue_free()
+		return
+	
 	if not grabbable:
 		return
 	if not held and not bufferedHeld:
