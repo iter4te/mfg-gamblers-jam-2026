@@ -128,14 +128,12 @@ text = "I am a button"
 [node name="RichTextButton" parent="Viewport/MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1476401096 instance=ExtResource("1_iqe0i")]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-offset_transform_enabled = true
 text = "This is a BBCode text, [wave]but better (its a scene)!"
 
 [node name="RichTextButton2" parent="Viewport/MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1059025705 instance=ExtResource("1_iqe0i")]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 0
-offset_transform_enabled = true
 text = "This is too a BBCode, [wave]but is not in fill"
 
 [node name="DialogueTest" type="RichTextLabel" parent="Viewport/MarginContainer" unique_id=1157751120]

@@ -1,11 +1,8 @@
 [gd_scene format=4 uid="uid://3gr24jc2ki0r"]
 
-[ext_resource type="Texture2D" path="res://assets/art/pachinko pin.png" id="1_7guph"]
-[ext_resource type="Script" uid="uid://bu8gxv6jwcagb" path="res://scripts/gameplay/pachinko_pins.gd" id="1_15w17"]
+[ext_resource type="Script" path="res://scripts/gameplay/pachinko_pins.gd" id="1_15w17"]
 [ext_resource type="Texture2D" uid="uid://clbnvxyxavo72" path="res://assets/art/Pins/Pin_purple.png" id="2_2qq2x"]
 [ext_resource type="Texture2D" uid="uid://dunmwu1wfos5i" path="res://assets/art/Pins/Pin_1_V1.png" id="2_15w17"]
-[ext_resource type="Texture2D" uid="uid://bnbuw0ybrmmow" path="res://assets/art/Pins/Pin_2V-1.png" id="3_n5kpk"]
-[ext_resource type="Texture2D" uid="uid://dgdcaqlyqv8wx" path="res://assets/art/Pins/Pin_3_V1.png" id="4_t4c6y"]
 [ext_resource type="Texture2D" uid="uid://cxxtdf6nt34dv" path="res://assets/art/Pins/Pin_red.png" id="5_537rc"]
 
 [sub_resource type="AudioStreamWAV" id="AudioStreamWAV_15w17"]
@@ -33,7 +30,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_t4c6y"]
 resource_name = "pin collision"
-length = 0.1
+length = 0.13333334
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -45,30 +42,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(2.732089, 0.5358867, 1),
 "update": 0,
 "values": [Vector2(2.3125, 2.3125), Vector2(2, 2), Vector2(2.3125, 2.3125)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("alternative:scale")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.06666667),
-"transitions": PackedFloat32Array(1, 0.5358867, 1),
-"update": 0,
-"values": [Vector2(1.406, 1.406), Vector2(2, 2), Vector2(1.406, 1.406)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("alternative2:scale")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.06666667),
-"transitions": PackedFloat32Array(1, 0.5358867, 1),
-"update": 0,
-"values": [Vector2(1.406, 1.406), Vector2(2, 2), Vector2(1.406, 1.406)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_2qq2x"]
@@ -88,9 +61,10 @@ hit_sound = SubResource("AudioStreamWAV_15w17")
 shape = SubResource("CircleShape2D_tsy18")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1979905420]
+visible = false
 texture_filter = 1
 scale = Vector2(2.3125, 2.3125)
-texture = ExtResource("1_7guph")
+texture = ExtResource("2_15w17")
 
 [node name="alternative" type="Sprite2D" parent="." unique_id=372985653]
 visible = false
