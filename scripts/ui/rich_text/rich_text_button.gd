@@ -19,7 +19,8 @@ signal button_up()
 signal button_down()
 signal pressed()
 
-var tween: Tween
+var scaleTween: Tween
+var hovered = false
 
 func _ready() -> void:
 	button.button_up.connect(_button_up)
@@ -50,27 +51,41 @@ func _pressed():
 	pressed.emit()
 
 
-func tween_thing(x: float, y: float) -> void:
+func tween_thing(tween: Tween, x: float, y: float, speed: float) -> void:
 	if tween and tween.is_running():
 		tween.kill()
 	
 	tween = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_BACK)
-	tween.tween_property(self, "offset_transform_scale:x", x, 0.25)
-	tween.tween_property(self, "offset_transform_scale:y", y, 0.25)
+	tween.tween_property(self, "offset_transform_scale:x", x, speed)
+	tween.parallel().tween_property(self, "offset_transform_scale:y", y, speed)
 
 func _on_mouse_entered() -> void:
-	
-	tween_thing(1.05, 1.05)
+	tween_thing(scaleTween, 1.05, 1.05, 0.1)
+	hovered = true
 
 
 func _on_mouse_exited() -> void:
-	tween_thing(1.0, 1.0)
+	tween_thing(scaleTween, 1.0, 0.97, 0.25)
+	hovered = false
 
 
 
 func _on_gui_input(event: InputEvent) -> void:
+	var tween = scaleTween
+	var currentTarget = 1.05 if hovered else 1.0
+	if tween and tween.is_running():
+		tween.kill()
 	
-	if event.is_action_pressed("grab"):
-		tween_thing(0.97, 0.97)
-	elif event.is_action_released("grab"):
-		tween_thing(1.0, 1.0)
+	if event.is_action_released("grab"):
+		tween = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_BACK)
+		tween.tween_property(self, "offset_transform_scale:x", currentTarget, 0.2)
+		tween.parallel().tween_property(self, "offset_transform_scale:y", currentTarget, 0.2)
+		return
+	
+	if not event.is_action_pressed("grab"): 
+		return
+	
+	tween = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_BACK)
+	tween.tween_property(self, "offset_transform_scale:x", 0.99, 0.1)
+	tween.parallel().tween_property(self, "offset_transform_scale:y", 0.99, 0.1)
+	
