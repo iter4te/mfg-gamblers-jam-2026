@@ -9,7 +9,7 @@ func _ready() -> void:
 
 func generate_balls():
 	var instantiated_ball := ball.instantiate()
-	instantiated_ball.position = position + Vector2(randf_range(-500, 500), 0)
+	instantiated_ball.position = position + Vector2(randf_range(-1000, -500), 0)
 	add_child(instantiated_ball)
 	await get_tree().create_timer(randf_range(0.05, 0.5)).timeout
 	generate_balls()

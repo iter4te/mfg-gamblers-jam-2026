@@ -20,7 +20,7 @@ outline_size = 7
 size = Vector2(127, 894)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tsy18"]
-size = Vector2(1377, 42.5)
+size = Vector2(1836, 42.5)
 
 [node name="Node2D" type="Node2D" unique_id=382967611]
 
@@ -40,7 +40,6 @@ theme_override_constants/margin_bottom = 20
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=923616083]
 layout_mode = 2
 offset_transform_enabled = true
-offset_transform_position = Vector2(25, 5)
 theme = SubResource("Theme_tsy18")
 
 [node name="Money" type="Label" parent="CanvasLayer/MarginContainer/HBoxContainer" unique_id=872972347]
@@ -61,11 +60,6 @@ size_flags_horizontal = 8
 size_flags_vertical = 0
 text = "Lorem ipsum"
 label_settings = SubResource("LabelSettings_tsy18")
-
-[node name="generator" type="Node2D" parent="." unique_id=404569530]
-position = Vector2(728, -366)
-script = ExtResource("3_jj6pv")
-ball = ExtResource("4_eqclj")
 
 [node name="pachinko pins" type="Node2D" parent="." unique_id=1758198688]
 position = Vector2(175, 118)
@@ -203,28 +197,16 @@ offset_bottom = 446.5
 color = Color(0.44313726, 0.7490196, 1, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="structures" unique_id=424377231]
-position = Vector2(466.5, 1244.75)
+position = Vector2(696, 1244.75)
 shape = SubResource("RectangleShape2D_tsy18")
 
 [node name="ColorRect" type="ColorRect" parent="structures/CollisionShape2D" unique_id=1261654825]
-offset_left = -689.5
-offset_top = -21.75
-offset_right = 1310.5
-offset_bottom = 21.25
+offset_left = -919.0
+offset_top = -19.75
+offset_right = 1081.0
+offset_bottom = 23.25
 scale = Vector2(0.9200003, 1)
 color = Color(0.44313726, 0.7490196, 1, 1)
-
-[node name="ball1" parent="." unique_id=1245693906 instance=ExtResource("4_eqclj")]
-position = Vector2(816, -607)
-
-[node name="ball2" parent="." unique_id=20331796 instance=ExtResource("4_eqclj")]
-position = Vector2(999, -611)
-
-[node name="ball3" parent="." unique_id=1136176038 instance=ExtResource("4_eqclj")]
-position = Vector2(617, -601)
-
-[node name="ball4" parent="." unique_id=673414824 instance=ExtResource("4_eqclj")]
-position = Vector2(296, -593)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1714974369]
 autoplay = true
@@ -234,3 +216,8 @@ autoplay = true
 [node name="Camera2D" type="Camera2D" parent="." unique_id=484889793]
 position = Vector2(700, 621.215)
 zoom = Vector2(0.5, 0.5)
+
+[node name="generator" type="Node2D" parent="." unique_id=404569530]
+position = Vector2(728, -366)
+script = ExtResource("3_jj6pv")
+ball = ExtResource("4_eqclj")
