@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dwlxfa7oph4s5"]
 
 [ext_resource type="Script" uid="uid://dk36vstdwgdfk" path="res://scripts/generator/pin_generator.gd" id="1_tvi3u"]
-[ext_resource type="PackedScene" uid="uid://3gr24jc2ki0r" path="res://scenes/objects/Pachinko pins.tscn" id="2_aruqs"]
+[ext_resource type="PackedScene" uid="uid://dbmo1cdnbyk88" path="res://scenes/objects/pachinko_pin_plot.tscn" id="2_aruqs"]
 
 [node name="PinGenerator" type="Node2D" unique_id=1536771558]
 script = ExtResource("1_tvi3u")

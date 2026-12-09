@@ -2,7 +2,6 @@ extends StaticBody2D
 class_name PachinkoPin
 
 @export var hit_sound: AudioStream
-@export var enabled = false
 
 @onready var animPlayer: AnimationPlayer = $AnimationPlayer
 @onready var audioStreamer: AudioStreamPlayer = $AudioStreamPlayer

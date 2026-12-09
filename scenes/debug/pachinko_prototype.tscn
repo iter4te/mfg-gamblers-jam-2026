@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://b0ohxvqxwqjva"]
 
 [ext_resource type="PackedScene" uid="uid://dwlxfa7oph4s5" path="res://scenes/generator/pin_generator.tscn" id="1_fv7ho"]
-[ext_resource type="PackedScene" uid="uid://hhj3utk51e6a" path="res://scenes/objects/ball.tscn" id="2_bg25a"]
+[ext_resource type="PackedScene" uid="uid://dln2chy2h06tw" path="res://scenes/generator/ball_thrower.tscn" id="2_fv7ho"]
 
 [node name="PachinkoPrototype" type="Node2D" unique_id=1487346751]
 
 [node name="PinGenerator" parent="." unique_id=1536771558 instance=ExtResource("1_fv7ho")]
 
-[node name="PachinkoBall" parent="." unique_id=1245693906 instance=ExtResource("2_bg25a")]
-position = Vector2(673, -246)
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1978057631]
-position = Vector2(706, 349)
-zoom = Vector2(0.535, 0.535)
+position = Vector2(709, 309)
+zoom = Vector2(0.435, 0.435)
+
+[node name="BallThrower" parent="." unique_id=1184557978 instance=ExtResource("2_fv7ho")]
+position = Vector2(669, -449)

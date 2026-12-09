@@ -1,5 +1,6 @@
 @tool
 extends Node2D 
+class_name PinGenerator
 
 # For using this generator you only need to place this scene the place where you wanna place the pins
 # and at start it will generate it
