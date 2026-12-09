@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://w8cmuf6re5v6"]
 
-[ext_resource type="Script" uid="uid://dpt7s7wf3s38a" path="res://scripts/performance_test.gd" id="1_nr5i2"]
+[ext_resource type="Script" uid="uid://dpt7s7wf3s38a" path="res://scripts/debug/performance_test.gd" id="1_nr5i2"]
 [ext_resource type="PackedScene" uid="uid://hhj3utk51e6a" path="res://scenes/objects/ball.tscn" id="2_ocwj6"]
 [ext_resource type="PackedScene" uid="uid://boeaik4xk73i3" path="res://scenes/debug/ui_test.tscn" id="4_n1q62"]
-[ext_resource type="Script" uid="uid://boq6lls4tygul" path="res://scripts/fps_tracker.gd" id="4_ocwj6"]
+[ext_resource type="Script" uid="uid://boq6lls4tygul" path="res://scripts/ui/fps_tracker.gd" id="4_ocwj6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fjbtn"]
 size = Vector2(3882, 44)
