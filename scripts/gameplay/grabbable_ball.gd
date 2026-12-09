@@ -5,7 +5,7 @@ extends RigidBody2D
 # (So please if you want to add a script to this ball, like a mechanic or function
 # de-attach this script and add a new one)
 
-@export var maxImpulse = 2000
+@export var maxImpulse = 900
 @export var grabbable: bool = false
 @export var waitTime: float = 0.45
 @onready var pointer: Sprite2D = Sprite2D.new()

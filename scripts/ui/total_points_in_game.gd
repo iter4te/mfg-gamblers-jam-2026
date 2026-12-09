@@ -15,6 +15,6 @@ func _process(_delta: float) -> void:
 
 func generate_floating_text() ->void:
 	var floating_text_instantiated := floating_text.instantiate()
-	floating_text_instantiated.get_node("floating_text").text = "U get " + str(Parsers.parse_money(goal)) +" points"
+	floating_text_instantiated.get_node("floating_text").text = "U get " + str(Parsers.parse_money(goal))
 	floating_text_instantiated.position = Vector2(size.x, size.y) + Vector2(randf_range(10, 35), randf_range(-30, 0))
 	add_child(floating_text_instantiated)
