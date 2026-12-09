@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://boeaik4xk73i3"]
 
 [ext_resource type="PackedScene" uid="uid://dfkp6uaxmvk3y" path="res://scenes/ui/rich_text_button.tscn" id="1_iqe0i"]
+[ext_resource type="PackedScene" uid="uid://fwmubn5bmkqn" path="res://scenes/ui/spiked_band.tscn" id="1_n1squ"]
 [ext_resource type="Script" uid="uid://nv6rc8vibhhl" path="res://scripts/ui/rich_text/effects/typewrite_effect.gd" id="2_to7jk"]
 [ext_resource type="Script" uid="uid://ch0o1873ofiw6" path="res://scripts/debug/typewrite_test.gd" id="3_d34rd"]
 [ext_resource type="AudioStream" uid="uid://cbl71uiyo0xus" path="res://assets/sounds/frickbears_typesound.ogg" id="4_5cguc"]
@@ -40,18 +41,38 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Background" type="ColorRect" parent="Viewport" unique_id=5681077]
+layout_mode = 2
+color = Color(0.40888453, 0.5353233, 0.55733806, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Viewport" unique_id=1307473080]
+custom_minimum_size = Vector2(0, 125)
+layout_mode = 2
+size_flags_vertical = 8
+color = Color(0, 0, 0, 1)
+
+[node name="SpikedSlice" parent="Viewport" unique_id=709797034 instance=ExtResource("1_n1squ")]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+facing = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Viewport" unique_id=934419726]
+layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="PanelContainer" type="PanelContainer" parent="Viewport" unique_id=801607308]
+[node name="PanelContainer" type="PanelContainer" parent="Viewport/MarginContainer" unique_id=801607308]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 theme = SubResource("Theme_riqys")
 
-[node name="MarginContainer" type="MarginContainer" parent="Viewport/PanelContainer" unique_id=177021387]
+[node name="MarginContainer" type="MarginContainer" parent="Viewport/MarginContainer/PanelContainer" unique_id=177021387]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
@@ -60,13 +81,13 @@ theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Viewport/PanelContainer/MarginContainer" unique_id=2126413113]
+[node name="VBoxContainer" type="VBoxContainer" parent="Viewport/MarginContainer/PanelContainer/MarginContainer" unique_id=2126413113]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 theme_override_constants/separation = 4
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Viewport/PanelContainer/MarginContainer/VBoxContainer" unique_id=148021546]
+[node name="RichTextLabel" type="RichTextLabel" parent="Viewport/MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=148021546]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 bbcode_enabled = true
@@ -74,14 +95,14 @@ text = "[wave]Lorem ipsum dolor sit amet "
 fit_content = true
 autowrap_mode = 0
 
-[node name="Button" type="Button" parent="Viewport/PanelContainer/MarginContainer/VBoxContainer" unique_id=154728259]
+[node name="Button" type="Button" parent="Viewport/MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=154728259]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 text = "I am cranking it (to 11)"
 
-[node name="Button2" type="Button" parent="Viewport/PanelContainer/MarginContainer/VBoxContainer" unique_id=1379766291]
+[node name="Button2" type="Button" parent="Viewport/MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1379766291]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -89,7 +110,7 @@ size_flags_vertical = 4
 theme = SubResource("Theme_d34rd")
 text = "I am red for an amazing reason"
 
-[node name="Button3" type="Button" parent="Viewport/PanelContainer/MarginContainer/VBoxContainer" unique_id=416049020]
+[node name="Button3" type="Button" parent="Viewport/MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=416049020]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -97,28 +118,30 @@ size_flags_vertical = 4
 text = "Mewo
 "
 
-[node name="Button4" type="Button" parent="Viewport/PanelContainer/MarginContainer/VBoxContainer" unique_id=781370400]
+[node name="Button4" type="Button" parent="Viewport/MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=781370400]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 text = "I am a button"
 
-[node name="RichTextButton" parent="Viewport/PanelContainer/MarginContainer/VBoxContainer" unique_id=1476401096 instance=ExtResource("1_iqe0i")]
-custom_minimum_size = Vector2(0, 50)
+[node name="RichTextButton" parent="Viewport/MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1476401096 instance=ExtResource("1_iqe0i")]
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
+offset_transform_enabled = true
 text = "This is a BBCode text, [wave]but better (its a scene)!"
 
-[node name="RichTextButton2" parent="Viewport/PanelContainer/MarginContainer/VBoxContainer" unique_id=1059025705 instance=ExtResource("1_iqe0i")]
+[node name="RichTextButton2" parent="Viewport/MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1059025705 instance=ExtResource("1_iqe0i")]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 0
+offset_transform_enabled = true
 text = "This is too a BBCode, [wave]but is not in fill"
 
-[node name="DialogueTest" type="RichTextLabel" parent="Viewport" unique_id=1157751120]
+[node name="DialogueTest" type="RichTextLabel" parent="Viewport/MarginContainer" unique_id=1157751120]
 clip_contents = false
 layout_mode = 2
-size_flags_vertical = 0
+size_flags_vertical = 8
 theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
 text = "[typewrite][wave]Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi in risus at felis auctor aliquet. Duis mattis leo nec lorem luctus condimentum a at elit. Nam placerat est vel felis dictum, a pretium erat fringilla. Phasellus hendrerit congue est in ultrices. Ut elit felis, scelerisque et suscipit vitae, dignissim in ex. Proin eget faucibus neque, ac maximus justo. Suspendisse ac nunc mauris. Sed accumsan justo quis nunc tempus, ac euismod lectus ullamcorper. Nullam fringilla et ligula quis fermentum."
@@ -128,7 +151,7 @@ visible_characters_behavior = 1
 script = ExtResource("3_d34rd")
 waitTime = 15.0
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Viewport/DialogueTest" unique_id=1248933280]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Viewport/MarginContainer/DialogueTest" unique_id=1248933280]
 stream = ExtResource("4_5cguc")
 volume_db = -20.0
 max_polyphony = 34
