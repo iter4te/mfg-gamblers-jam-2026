@@ -12,7 +12,6 @@ var moneyReward = 1
 
 
 func _ready() -> void:
-<<<<<<< Updated upstream
 	sprites = [
 		$alternative,
 		$alternative2
@@ -21,14 +20,6 @@ func _ready() -> void:
 	var random_number: int = randi_range(1, sprites.size())
 	sprites[random_number - 1].show()
 	audioStreamer.finished.connect(on_finish)
-=======
-	var random_number:int = randi_range(1, 2)
-	if random_number == 1:
-		$alternative.show()
-	if random_number == 2:
-		$alternative2.show()
-
->>>>>>> Stashed changes
 
 func _physics_process(_delta: float) -> void:
 	pass
