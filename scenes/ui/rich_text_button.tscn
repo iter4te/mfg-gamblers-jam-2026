@@ -14,7 +14,6 @@ script = ExtResource("1_hry2e")
 buttonPadding = Vector4i(4, 2, 4, 2)
 
 [node name="Button" type="Button" parent="." unique_id=571163896]
-visible = false
 layout_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1125050663]
@@ -45,6 +44,4 @@ patch_margin_top = 25
 patch_margin_right = 25
 patch_margin_bottom = 25
 
-[connection signal="gui_input" from="." to="." method="_on_gui_input"]
-[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="gui_input" from="Button" to="." method="_on_button_gui_input"]

@@ -15,6 +15,19 @@ size = Vector2(127.75, 2237.875)
 script = ExtResource("1_nr5i2")
 ball = ExtResource("2_ocwj6")
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1945262765]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=756446925]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TestUI" parent="CanvasLayer/Control" unique_id=751520055 instance=ExtResource("4_n1q62")]
+layout_mode = 1
+
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=629564183]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1595306160]
@@ -41,16 +54,3 @@ offset_bottom = -1838.844
 theme_override_font_sizes/normal_font_size = 68
 text = "FPS: "
 script = ExtResource("4_ocwj6")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1945262765]
-
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=756446925]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TestUI" parent="CanvasLayer/Control" unique_id=751520055 instance=ExtResource("4_n1q62")]
-layout_mode = 1

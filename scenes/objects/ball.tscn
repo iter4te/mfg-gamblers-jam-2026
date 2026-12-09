@@ -20,6 +20,14 @@ physics_material_override = SubResource("PhysicsMaterial_l6grw")
 gravity_scale = 0.399
 script = ExtResource("1_12lam")
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1101898271]
+shape = SubResource("CircleShape2D_l6grw")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=930613861 groups=["ball"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=621654991]
+shape = SubResource("CircleShape2D_tsy18")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1816663092]
 visible = false
 texture_filter = 1
@@ -30,11 +38,3 @@ texture = ExtResource("1_itkb2")
 visible = false
 scale = Vector2(0.30468747, 0.30468747)
 texture = ExtResource("3_aaoto")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1101898271]
-shape = SubResource("CircleShape2D_l6grw")
-
-[node name="Area2D" type="Area2D" parent="." unique_id=930613861 groups=["ball"]]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=621654991]
-shape = SubResource("CircleShape2D_tsy18")

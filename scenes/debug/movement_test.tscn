@@ -23,3 +23,11 @@ texture = ExtResource("1_b6yyk")
 [node name="PachinkoBall" parent="." unique_id=1245693906 instance=ExtResource("1_dvbu8")]
 
 [node name="Camera2D" type="Camera2D" parent="PachinkoBall" unique_id=867175054]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=298917609]
+offset_left = 108.0
+offset_top = -72.0
+offset_right = 645.0
+offset_bottom = 117.0
+text = "Hola hola! Oranger, si ves esto, aviso que hay una forma de poder ver colisiones dentro del juego por si te interesa y asi te puedes ahorrar en ponerle una textura a las colisiones.
+Mira si vas arribita a la izquierda donde dice \"Depurar\" o \"Debug\" hay una opcion que deberia decir: \"Ver formas de Colision\" ahi te la activas y ahora vas a ver las colisiones"

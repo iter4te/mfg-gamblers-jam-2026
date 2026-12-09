@@ -37,6 +37,13 @@ func _process(_delta):
 	label.text = text
 	label.custom_minimum_size = custom_minimum_size
 	button.custom_minimum_size = custom_minimum_size
+	
+	if button.is_hovered() and not hovered:
+		hovered = true
+		tween_thing(scaleTween, 1.05, 1.05, 0.05)
+	elif not button.is_hovered() and hovered:
+		hovered = false
+		tween_thing(scaleTween, 1.0, 1.0, 0.1)
 
 func container_override(override: String, value: int):
 	labelContainer.add_theme_constant_override(override, value)
@@ -55,28 +62,20 @@ func tween_thing(tween: Tween, x: float, y: float, speed: float) -> void:
 	if tween and tween.is_running():
 		tween.kill()
 	
-	tween = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_BACK)
+	tween = create_tween().set_ease(Tween.EASE_OUT_IN)
 	tween.tween_property(self, "offset_transform_scale:x", x, speed)
 	tween.parallel().tween_property(self, "offset_transform_scale:y", y, speed)
 
-func _on_mouse_entered() -> void:
-	tween_thing(scaleTween, 1.05, 1.05, 0.1)
-	hovered = true
 
-
-func _on_mouse_exited() -> void:
-	tween_thing(scaleTween, 1.0, 0.97, 0.25)
-	hovered = false
-
-
-
-func _on_gui_input(event: InputEvent) -> void:
+func _on_button_gui_input(event: InputEvent) -> void:
 	var tween = scaleTween
-	var currentTarget = 1.05 if hovered else 1.0
+	var currentTarget = 1.05 if button.is_hovered() else 1.0
+	
 	if tween and tween.is_running():
 		tween.kill()
 	
 	if event.is_action_released("grab"):
+	
 		tween = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_BACK)
 		tween.tween_property(self, "offset_transform_scale:x", currentTarget, 0.2)
 		tween.parallel().tween_property(self, "offset_transform_scale:y", currentTarget, 0.2)
@@ -86,6 +85,6 @@ func _on_gui_input(event: InputEvent) -> void:
 		return
 	
 	tween = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_BACK)
-	tween.tween_property(self, "offset_transform_scale:x", 0.99, 0.1)
-	tween.parallel().tween_property(self, "offset_transform_scale:y", 0.99, 0.1)
+	tween.tween_property(self, "offset_transform_scale:x", 0.99, 0.08)
+	tween.parallel().tween_property(self, "offset_transform_scale:y", 0.99, 0.08)
 	
