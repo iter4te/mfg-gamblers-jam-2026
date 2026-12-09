@@ -2,11 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/gameplay/pachinko_pins.gd" id="1_15w17"]
 [ext_resource type="Texture2D" uid="uid://clbnvxyxavo72" path="res://assets/art/Pins/Pin_purple.png" id="2_2qq2x"]
-<<<<<<< Updated upstream
 [ext_resource type="Texture2D" uid="uid://dunmwu1wfos5i" path="res://assets/art/Pins/Pin_1_V1.png" id="2_15w17"]
 [ext_resource type="Shape2D" uid="uid://c0v01yrvbqytr" path="res://resources/pin_collision.tres" id="2_537rc"]
-=======
->>>>>>> Stashed changes
 [ext_resource type="Texture2D" uid="uid://cxxtdf6nt34dv" path="res://assets/art/Pins/Pin_red.png" id="5_537rc"]
 
 [sub_resource type="AudioStreamWAV" id="AudioStreamWAV_15w17"]
@@ -62,10 +59,7 @@ shape = ExtResource("2_537rc")
 visible = false
 texture_filter = 1
 scale = Vector2(2.3125, 2.3125)
-<<<<<<< Updated upstream
 texture = ExtResource("2_15w17")
-=======
->>>>>>> Stashed changes
 
 [node name="alternative" type="Sprite2D" parent="." unique_id=372985653]
 visible = false
