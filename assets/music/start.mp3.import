@@ -14,6 +14,6 @@ dest_files=["res://.godot/imported/start.mp3-55506d4830ff9e3fe666f4ad5cd507a8.mp
 
 loop=true
 loop_offset=0.0
-bpm=0.0
+bpm=300.0
 beat_count=0
 bar_beats=4
