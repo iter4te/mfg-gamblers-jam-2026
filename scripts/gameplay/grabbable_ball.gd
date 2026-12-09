@@ -19,6 +19,12 @@ var storedClickPos: Vector2
 var impulseMultiplier = 1.0
 
 func _ready() -> void:
+	var random_number:int = randi_range(1, 1000)
+	if random_number < 900:
+		$Sprite2D.show()
+	else:
+		$Sprite2D2.show()
+
 	if not grabbable:
 		return
 	
@@ -58,7 +64,7 @@ func _physics_process(_delta: float) -> void:
 # I don't really know if I should use this function but anyways it works rn so idk
 func _unhandled_input(event: InputEvent) -> void:
 	if not grabbable: return
-	
+		
 	if event.is_action_pressed("grab") and not held:
 		grab()
 		held = cooldown.is_stopped()
