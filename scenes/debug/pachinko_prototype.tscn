@@ -1,18 +1,22 @@
 [gd_scene format=3 uid="uid://b0ohxvqxwqjva"]
 
-[ext_resource type="Script" uid="uid://cp7m3x35180ob" path="res://scripts/gameplay/pachinko_game_prototype.gd" id="1_bg25a"]
+[ext_resource type="Script" uid="uid://cp7m3x35180ob" path="res://scripts/gameplay/prototype/pachinko_game_prototype.gd" id="1_bg25a"]
 [ext_resource type="PackedScene" uid="uid://dwlxfa7oph4s5" path="res://scenes/generator/pin_generator.tscn" id="1_fv7ho"]
 [ext_resource type="PackedScene" uid="uid://dln2chy2h06tw" path="res://scenes/generator/ball_thrower.tscn" id="2_fv7ho"]
 [ext_resource type="Script" uid="uid://dfp1k4ufxjxys" path="res://scripts/debug/value_update.gd" id="4_h5hha"]
 [ext_resource type="PackedScene" uid="uid://dfkp6uaxmvk3y" path="res://scenes/ui/rich_text_button.tscn" id="5_3rnv6"]
-[ext_resource type="Script" uid="uid://c3kvyo5dxgh6d" path="res://scripts/debug/ball_area.gd" id="6_5ojm3"]
-[ext_resource type="Script" uid="uid://dqw38qwe2gpm6" path="res://scripts/gameplay/bad_zone.gd" id="7_llhe1"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
-size = Vector2(307, 177)
+[ext_resource type="PackedScene" uid="uid://cfpy7w6w2oh3s" path="res://scenes/ui/slot.tscn" id="6_56xk5"]
+[ext_resource type="Texture2D" uid="uid://dunmwu1wfos5i" path="res://assets/art/Pins/Pin_1_V1.png" id="7_co02w"]
+[ext_resource type="Script" uid="uid://dqw38qwe2gpm6" path="res://scripts/gameplay/prototype/bad_zone.gd" id="7_llhe1"]
+[ext_resource type="Texture2D" uid="uid://clbnvxyxavo72" path="res://assets/art/Pins/Pin_purple.png" id="8_7qpji"]
+[ext_resource type="Texture2D" uid="uid://ct3ydkdno83er" path="res://assets/art/gameplay/ball_pointer.png" id="9_7qpji"]
+[ext_resource type="Texture2D" uid="uid://c4xgtrnkdyqvc" path="res://assets/memes/lock in.jpg" id="10_jbu2q"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sn0t7"]
 size = Vector2(98, 2786.125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(307, 177)
 
 [node name="PachinkoPrototype" type="Node2D" unique_id=1487346751]
 script = ExtResource("1_bg25a")
@@ -78,14 +82,39 @@ grow_horizontal = 0
 grow_vertical = 0
 text = "Skip"
 
-[node name="GoodZone" type="Area2D" parent="." unique_id=1244156725]
-position = Vector2(58, 925)
-script = ExtResource("6_5ojm3")
-travelDistance = 1300
-speed = 2.5
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Control" unique_id=112559236]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GoodZone" unique_id=1214838539]
-shape = SubResource("RectangleShape2D_bhunq")
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/MarginContainer2" unique_id=1831332616]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Slot" parent="CanvasLayer/Control/MarginContainer2/HBoxContainer" unique_id=1602443462 instance=ExtResource("6_56xk5")]
+layout_mode = 2
+size_flags_vertical = 0
+data = 1
+texture = ExtResource("7_co02w")
+
+[node name="Slot2" parent="CanvasLayer/Control/MarginContainer2/HBoxContainer" unique_id=2058774375 instance=ExtResource("6_56xk5")]
+layout_mode = 2
+size_flags_vertical = 0
+data = 2
+texture = ExtResource("8_7qpji")
+
+[node name="Slot3" parent="CanvasLayer/Control/MarginContainer2/HBoxContainer" unique_id=1269956543 instance=ExtResource("6_56xk5")]
+layout_mode = 2
+size_flags_vertical = 0
+texture = ExtResource("9_7qpji")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1692480855]
 
@@ -115,7 +144,20 @@ speed = 4.5
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BadZone2" unique_id=1395602302]
 shape = SubResource("RectangleShape2D_bhunq")
 
+[node name="LockIn" type="Sprite2D" parent="." unique_id=1536281649]
+position = Vector2(1874, -146)
+texture = ExtResource("10_jbu2q")
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="." unique_id=1098373320]
+offset_left = 1680.0
+offset_top = 16.0
+offset_right = 2054.601
+offset_bottom = 248.89389
+text = "No se como hacer la idea entretenida, ahora mismo he estado intentando mucho para poder hacerlo entretenido, pero cuando pruebo el gameplay en mi cabeza no es tan entretenido
+
+fuuck, estoy atascadissimo
+"
+
 [connection signal="pressed" from="CanvasLayer/Control/MarginContainer" to="." method="_on_margin_container_pressed"]
-[connection signal="body_entered" from="GoodZone" to="GoodZone" method="_on_body_entered"]
 [connection signal="body_entered" from="BadZone" to="BadZone" method="_on_body_entered"]
 [connection signal="body_entered" from="BadZone2" to="BadZone2" method="_on_body_entered"]

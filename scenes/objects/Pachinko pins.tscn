@@ -79,6 +79,7 @@ texture = ExtResource("2_2qq2x")
 libraries/ = SubResource("AnimationLibrary_2qq2x")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=434146689]
+input_pickable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2014415134]
 shape = ExtResource("2_537rc")

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dbmo1cdnbyk88"]
 
 [ext_resource type="Shape2D" uid="uid://c0v01yrvbqytr" path="res://resources/pin_collision.tres" id="1_51s2t"]
-[ext_resource type="Script" uid="uid://c3r57aev1rupa" path="res://scripts/gameplay/pachinko_pin_plot.gd" id="1_jf7ix"]
+[ext_resource type="Script" uid="uid://c3r57aev1rupa" path="res://scripts/gameplay/prototype/pachinko_pin_plot.gd" id="1_jf7ix"]
 
 [node name="PachinkoPinPlot" type="Node2D" unique_id=309281692]
 script = ExtResource("1_jf7ix")
