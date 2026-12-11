@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dktfde3g415nj"
-path="res://.godot/imported/bench.png-abdc9d9c5f1252b8885ae146f6dbc565.ctex"
+uid="uid://8syyxyed6mu4"
+path="res://.godot/imported/teto plush.png-d341d4f2adab62ffbd9aa41b6f25d413.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/memes/placeholder/bench.png"
-dest_files=["res://.godot/imported/bench.png-abdc9d9c5f1252b8885ae146f6dbc565.ctex"]
+source_file="res://assets/textures/placeholder/teto plush.png"
+dest_files=["res://.godot/imported/teto plush.png-d341d4f2adab62ffbd9aa41b6f25d413.ctex"]
 
 [params]
 

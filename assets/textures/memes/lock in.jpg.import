@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3nwpmbky1oim"
-path="res://.godot/imported/flock of birds.png-1fd8f29af368fe3104b5d78f839c1545.ctex"
+uid="uid://c4xgtrnkdyqvc"
+path="res://.godot/imported/lock in.jpg-17ee7cbb6f06d95ab1014af6037feddf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/memes/placeholder/flock of birds.png"
-dest_files=["res://.godot/imported/flock of birds.png-1fd8f29af368fe3104b5d78f839c1545.ctex"]
+source_file="res://assets/textures/memes/lock in.jpg"
+dest_files=["res://.godot/imported/lock in.jpg-17ee7cbb6f06d95ab1014af6037feddf.ctex"]
 
 [params]
 

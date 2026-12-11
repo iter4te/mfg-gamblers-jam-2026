@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8syyxyed6mu4"
-path="res://.godot/imported/teto plush.png-52d8b4eb90b4788677dc6e63f9b20058.ctex"
+uid="uid://b3nwpmbky1oim"
+path="res://.godot/imported/flock of birds.png-7d0f9a4ca6271e7ae9269a83b3d0dc84.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/memes/teto plush.png"
-dest_files=["res://.godot/imported/teto plush.png-52d8b4eb90b4788677dc6e63f9b20058.ctex"]
+source_file="res://assets/textures/placeholder/flock of birds.png"
+dest_files=["res://.godot/imported/flock of birds.png-7d0f9a4ca6271e7ae9269a83b3d0dc84.ctex"]
 
 [params]
 

@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://b7hp34jl8wraj"]
 
-[ext_resource type="Texture2D" uid="uid://c4xgtrnkdyqvc" path="res://assets/memes/lock in.jpg" id="1_p18kl"]
-[ext_resource type="Texture2D" uid="uid://dwvlq0jr5snmp" path="res://assets/memes/placeholder/placeholder_tree.png" id="2_ytg1g"]
-[ext_resource type="Texture2D" uid="uid://dktfde3g415nj" path="res://assets/memes/placeholder/bench.png" id="3_m7x0s"]
-[ext_resource type="Texture2D" uid="uid://b3nwpmbky1oim" path="res://assets/memes/placeholder/flock of birds.png" id="4_4kln3"]
+[ext_resource type="Texture2D" uid="uid://c4xgtrnkdyqvc" path="res://assets/textures/memes/lock in.jpg" id="1_ytg1g"]
+[ext_resource type="Texture2D" uid="uid://dwvlq0jr5snmp" path="res://assets/textures/placeholder/placeholder_tree.png" id="2_ytg1g"]
+[ext_resource type="Texture2D" uid="uid://dktfde3g415nj" path="res://assets/textures/placeholder/bench.png" id="3_m7x0s"]
+[ext_resource type="Texture2D" uid="uid://b3nwpmbky1oim" path="res://assets/textures/placeholder/flock of birds.png" id="4_4kln3"]
 [ext_resource type="Script" uid="uid://daf013mkog72" path="res://scripts/gameplay/prototype/bird/chunky_bird.gd" id="5_c68yb"]
-[ext_resource type="Texture2D" uid="uid://8syyxyed6mu4" path="res://assets/memes/teto plush.png" id="6_uwuvu"]
+[ext_resource type="Texture2D" uid="uid://8syyxyed6mu4" path="res://assets/textures/placeholder/teto plush.png" id="6_uwuvu"]
 [ext_resource type="Script" uid="uid://cbfy62o0ugx1c" path="res://scripts/gameplay/prototype/bird/pipe.gd" id="7_rigvv"]
 [ext_resource type="Script" uid="uid://bqnbu2hf3f76j" path="res://scripts/gameplay/prototype/bird/flipper.gd" id="8_ytg1g"]
 
@@ -30,7 +30,7 @@ size = Vector2(127, 42)
 
 [node name="LockIn" type="Sprite2D" parent="Background" unique_id=1375133822]
 position = Vector2(-458, -229)
-texture = ExtResource("1_p18kl")
+texture = ExtResource("1_ytg1g")
 
 [node name="PlaceholderTree" type="Sprite2D" parent="Background" unique_id=1781139681]
 position = Vector2(780.125, -213.26895)
