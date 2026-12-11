@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b37hv5lukn2tw"]
 
-[ext_resource type="Script" uid="uid://cdgtv77t88o2l" path="res://scripts/gameplay/prototype/pachinko_item.gd" id="1_keydj"]
+[ext_resource type="Script" uid="uid://cdgtv77t88o2l" path="res://scripts/gameplay/prototype/pachinko/pachinko_item.gd" id="1_keydj"]
 
 [node name="Item" type="Node2D" unique_id=1151793846]
 script = ExtResource("1_keydj")
