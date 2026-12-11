@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://nv6rc8vibhhl" path="res://scripts/ui/rich_text/effects/typewrite_effect.gd" id="2_to7jk"]
 [ext_resource type="Script" uid="uid://ch0o1873ofiw6" path="res://scripts/debug/typewrite_test.gd" id="3_d34rd"]
 [ext_resource type="AudioStream" uid="uid://cbl71uiyo0xus" path="res://assets/sounds/frickbears_typesound.ogg" id="4_5cguc"]
+[ext_resource type="Script" uid="uid://brcc53akicbyt" path="res://scripts/vfx/shakeable_camera.gd" id="6_ohvmj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sn0t7"]
 bg_color = Color(0.1254902, 0.1254902, 0.16078432, 0.5764706)
@@ -33,6 +34,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1995249080]
+position = Vector2(546, 309)
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 648
+script = ExtResource("6_ohvmj")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1859113772]
 
 [node name="Viewport" type="MarginContainer" parent="." unique_id=743402651]
 layout_mode = 1
@@ -129,12 +140,14 @@ text = "I am a button"
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 text = "This is a BBCode text, [wave]but better (its a scene)!"
+shakeScreen = true
 
 [node name="RichTextButton2" parent="Viewport/MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1059025705 instance=ExtResource("1_iqe0i")]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 0
 text = "This is too a BBCode, [wave]but is not in fill"
+shakeScreen = true
 
 [node name="DialogueTest" type="RichTextLabel" parent="Viewport/MarginContainer" unique_id=1157751120]
 clip_contents = false
