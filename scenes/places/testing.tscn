@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bonh2tpurcyrg"]
 
+[ext_resource type="Texture2D" uid="uid://dawncx2hm8074" path="res://assets/art/1.jpg.webp" id="1_8mteh"]
 [ext_resource type="Script" uid="uid://dmjwb62fef53v" path="res://scripts/ui/total_points_in_game.gd" id="1_shjfg"]
 [ext_resource type="PackedScene" uid="uid://dwlxfa7oph4s5" path="res://scenes/generator/pin_generator.tscn" id="2_j1ffn"]
 [ext_resource type="Script" uid="uid://c123hrg7yckfc" path="res://scripts/gameplay/generator.gd" id="3_jj6pv"]
@@ -23,6 +24,11 @@ size = Vector2(127, 894)
 size = Vector2(1836, 42.5)
 
 [node name="Node2D" type="Node2D" unique_id=382967611]
+
+[node name="1_jpg" type="Sprite2D" parent="." unique_id=1176296043]
+position = Vector2(695.50006, 622.49994)
+scale = Vector2(4.81875, 4.811111)
+texture = ExtResource("1_8mteh")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1199126491]
 
