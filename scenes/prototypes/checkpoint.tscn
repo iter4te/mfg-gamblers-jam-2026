@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bh1j7qbkd56k2"]
+
+[ext_resource type="Script" uid="uid://dg3corovdww4x" path="res://scripts/prototypes/bird/checkpoint.gd" id="1_41v4y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_46ayh"]
+size = Vector2(156, 150)
+
+[node name="Checkpoint" type="Node2D" unique_id=1074305595]
+script = ExtResource("1_41v4y")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=245388529]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1895655187]
+shape = SubResource("RectangleShape2D_46ayh")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

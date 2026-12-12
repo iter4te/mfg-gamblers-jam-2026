@@ -4,20 +4,24 @@ class_name ChunkyBird
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
-@onready var startingPoint: Vector2 = position
 @onready var sprite: Sprite2D = $TetoPlush
 @onready var audioPlayer: AudioStreamPlayer2D = $AudioStreamPlayer2D
-@onready var raycast: RayCast2D = $RayCast2D
+@onready var bounceRaycast: RayCast2D = $BounceRaycast
+@onready var noUpSquishingRay: RayCast2D = $NoUpSquishing
+@onready var noDownSquishingRay: RayCast2D = $NoDownSquishing
 
 @export_range(-1, 1, 1) var autoMoveDir = 1
 @export var autoMove = true
+
+var startingPoint: Vector2 = position
+var checkpoint = startingPoint
 
 var prevVelocity: Vector2 = Vector2.ZERO
 var prevAccel: Vector2 = Vector2.ZERO
 
 func _physics_process(delta: float) -> void:
 	if position.y > 800:
-		position = startingPoint
+		goToCheckpoint()
 	
 	
 	if not is_on_floor():
@@ -28,9 +32,11 @@ func _physics_process(delta: float) -> void:
 	var friction = 1.5 if direction == 0 else 1.0
 	
 	velocity.x = move_toward(velocity.x, direction * SPEED, delta * (SPEED * 0.25) * friction)
-	if raycast.is_colliding() and raycast.get_collider() is BouncyPlatform:
+	if bounceRaycast.is_colliding() and bounceRaycast.get_collider() is BouncyPlatform:
 		if prevVelocity.y > 0.0:
 			velocity.y = prevVelocity.y * -1
+	
+	Bird.allowVerticalDown = not noUpSquishingRay.is_colliding()
 	
 	move_and_slide()
 	
@@ -50,3 +56,6 @@ func thump() -> void:
 	audioPlayer.stream = preload("uid://beuxhe83b6ki5")
 	audioPlayer.pitch_scale = randf_range(0.8, 1.2)
 	audioPlayer.play()
+
+func goToCheckpoint() -> void:
+	position = checkpoint

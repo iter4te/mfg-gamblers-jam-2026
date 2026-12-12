@@ -26,5 +26,11 @@ maxShakeStrength = 70.0
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=115291973]
 max_polyphony = 32
 
-[node name="RayCast2D" type="RayCast2D" parent="." unique_id=39572066]
+[node name="BounceRaycast" type="RayCast2D" parent="." unique_id=39572066]
 target_position = Vector2(0, 145)
+
+[node name="NoUpSquishing" type="RayCast2D" parent="." unique_id=562732443]
+target_position = Vector2(0, -120)
+
+[node name="NoDownSquishing" type="RayCast2D" parent="." unique_id=1594734753]
+target_position = Vector2(0, 120)
