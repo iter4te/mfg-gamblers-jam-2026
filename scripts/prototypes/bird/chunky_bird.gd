@@ -27,7 +27,6 @@ func _physics_process(delta: float) -> void:
 	
 	var acceleration = velocity - prevVelocity
 	
-	print(prevVelocity.y)
 	if prevVelocity.y > velocity.y and prevVelocity.y > 100 and is_on_floor():
 		thump()
 	prevVelocity = velocity
