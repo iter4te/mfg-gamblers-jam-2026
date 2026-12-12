@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://buonbtealhu08" path="res://scripts/prototypes/bird/pipe2.gd" id="1_2qm73"]
 [ext_resource type="Texture2D" uid="uid://bl450ip7ttgo2" path="res://assets/art/tube.png" id="2_2qm73"]
+[ext_resource type="Script" uid="uid://dq68yh24lmam" path="res://scripts/modules/button_interactable_module.gd" id="2_2qm73"]
+[ext_resource type="Script" uid="uid://cbfy62o0ugx1c" path="res://scripts/prototypes/bird/movable.gd" id="6_aaa84"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tsy18"]
 size = Vector2(44, 613)
@@ -53,3 +55,10 @@ shape = SubResource("RectangleShape2D_tsy18")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1337411065]
 position = Vector2(0, 99.5)
 shape = SubResource("RectangleShape2D_tsy18")
+
+[node name="ButtonInteractableModule" type="Node" parent="." unique_id=1699906416]
+script = ExtResource("2_2qm73")
+metadata/_custom_type_script = "uid://dq68yh24lmam"
+
+[connection signal="pressing" from="ButtonInteractableModule" to="." method="_on_button_interactable_module_pressing"]
+[connection signal="unpressing" from="ButtonInteractableModule" to="." method="_on_button_interactable_module_unpressing"]
