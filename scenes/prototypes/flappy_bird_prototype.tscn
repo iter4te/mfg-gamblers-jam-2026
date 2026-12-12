@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bn8myj7lgn5va" path="res://scenes/prototypes/bird_char.tscn" id="5_p18kl"]
 [ext_resource type="Script" uid="uid://cbfy62o0ugx1c" path="res://scripts/prototypes/bird/pipe.gd" id="6_ytg1g"]
 [ext_resource type="Script" uid="uid://bqnbu2hf3f76j" path="res://scripts/prototypes/bird/flipper.gd" id="7_m7x0s"]
+[ext_resource type="PackedScene" uid="uid://gr0autmmjlvp" path="res://scenes/prototypes/bouncy_platform.tscn" id="8_ytg1g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aquda"]
 size = Vector2(1696, 36)
@@ -82,6 +83,13 @@ texture = ExtResource("4_4kln3")
 position = Vector2(1094, -477)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=100325114]
+position = Vector2(772, 64)
+shape = SubResource("RectangleShape2D_aquda")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="StaticBody2D2" unique_id=577694971]
+position = Vector2(2635, 71)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2/StaticBody2D2" unique_id=704823574]
 position = Vector2(772, 64)
 shape = SubResource("RectangleShape2D_aquda")
 
@@ -162,6 +170,9 @@ direction = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=83886089]
 position = Vector2(-53.5, -11)
 shape = SubResource("RectangleShape2D_vp3lb")
+
+[node name="BouncyPlatoform" parent="." unique_id=2005614966 instance=ExtResource("8_ytg1g")]
+position = Vector2(3011, 678)
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D2" to="Area2D2" method="_on_body_entered"]
