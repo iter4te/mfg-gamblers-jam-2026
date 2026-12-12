@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c2yjsllviubmq"]
 
-[ext_resource type="Script" uid="uid://5jcsq0jt3h1m" path="res://scripts/gameplay/button.gd" id="1_ufqlp"]
+[ext_resource type="Script" uid="uid://5jcsq0jt3h1m" path="res://scripts/interactables/button.gd" id="1_ufqlp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u77kr"]
 size = Vector2(124.86377, 27.15924)

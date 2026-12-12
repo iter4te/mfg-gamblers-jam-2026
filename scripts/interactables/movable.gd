@@ -7,8 +7,6 @@ enum MoveDirection {
 	VERTICAL
 }
 
-var startingPos: Vector2 = position
-var velocity: Vector2 = Vector2.ZERO
 @export var moveDirection = MoveDirection.VERTICAL
 @export var maxDirection = 350.0
 @export var moveSpeed = 300.0
@@ -18,11 +16,17 @@ var velocity: Vector2 = Vector2.ZERO
 @export var maxOpeningRange: float = 200
 @export var antiCrushingLength: float = 82.0
 
+@onready var startingPos: Vector2 = position
+
+var velocity: Vector2 = Vector2.ZERO
 var open = false
 var antiCrushRay: RayCast2D = RayCast2D.new()
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+	
 	if isPlayerControlled:
 		return
 	
@@ -34,8 +38,9 @@ func _ready() -> void:
 	add_child(antiCrushRay)
 
 func _physics_process(delta: float) -> void:
-
-
+	if Engine.is_editor_hint():
+		return
+	
 	if not isPlayerControlled:
 		return
 	
@@ -64,6 +69,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_button_interactable_module_pressing(delta: float) -> void:
+	if Engine.is_editor_hint():
+		return
+	
 	var target = startingPos
 	var mul = get_invert_value()
 	if moveDirection == MoveDirection.VERTICAL:
@@ -77,6 +85,9 @@ func _on_button_interactable_module_pressing(delta: float) -> void:
 
 
 func _on_button_interactable_module_unpressing(delta: float) -> void:
+	if Engine.is_editor_hint():
+		return
+	
 	var target = startingPos
 	
 	position = position.move_toward(target, moveSpeed * delta)

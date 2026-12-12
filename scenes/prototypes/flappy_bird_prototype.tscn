@@ -4,14 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://dwvlq0jr5snmp" path="res://assets/textures/placeholder/placeholder_tree.png" id="2_ytg1g"]
 [ext_resource type="Texture2D" uid="uid://dktfde3g415nj" path="res://assets/textures/placeholder/bench.png" id="3_m7x0s"]
 [ext_resource type="Texture2D" uid="uid://b3nwpmbky1oim" path="res://assets/textures/placeholder/flock of birds.png" id="4_4kln3"]
-[ext_resource type="PackedScene" uid="uid://bn8myj7lgn5va" path="res://scenes/prototypes/bird_char.tscn" id="5_p18kl"]
-[ext_resource type="Script" uid="uid://bqnbu2hf3f76j" path="res://scripts/prototypes/bird/flipper.gd" id="7_m7x0s"]
-[ext_resource type="PackedScene" uid="uid://gr0autmmjlvp" path="res://scenes/prototypes/bouncy_platform.tscn" id="8_ytg1g"]
+[ext_resource type="PackedScene" uid="uid://bn8myj7lgn5va" path="res://scenes/bird/bird_char.tscn" id="5_p18kl"]
+[ext_resource type="Script" uid="uid://bqnbu2hf3f76j" path="res://scripts/interactables/flipper.gd" id="7_m7x0s"]
+[ext_resource type="PackedScene" uid="uid://gr0autmmjlvp" path="res://scenes/interactables/bouncy_platform.tscn" id="8_ytg1g"]
 [ext_resource type="Texture2D" uid="uid://b7e06uwdvrn3c" path="res://assets/art/icon.svg" id="9_m7x0s"]
-[ext_resource type="PackedScene" uid="uid://bh1j7qbkd56k2" path="res://scenes/prototypes/checkpoint.tscn" id="10_4kln3"]
-[ext_resource type="PackedScene" uid="uid://c2yjsllviubmq" path="res://scenes/objects/button.tscn" id="11_uwuvu"]
-[ext_resource type="PackedScene" uid="uid://c3q3hhvbnu303" path="res://scenes/prototypes/pipe.tscn" id="12_uwuvu"]
-[ext_resource type="PackedScene" uid="uid://dvulebuyxayhj" path="res://scenes/prototypes/movable_platform.tscn" id="13_rigvv"]
+[ext_resource type="PackedScene" uid="uid://bh1j7qbkd56k2" path="res://scenes/interactables/checkpoint.tscn" id="10_4kln3"]
+[ext_resource type="PackedScene" uid="uid://c2yjsllviubmq" path="res://scenes/interactables/button.tscn" id="11_uwuvu"]
+[ext_resource type="PackedScene" uid="uid://c3q3hhvbnu303" path="res://scenes/interactables/pipe.tscn" id="12_uwuvu"]
+[ext_resource type="PackedScene" uid="uid://dvulebuyxayhj" path="res://scenes/interactables/movable_platform.tscn" id="13_rigvv"]
 [ext_resource type="Texture2D" uid="uid://ct3ydkdno83er" path="res://assets/textures/gameplay/ball_pointer.png" id="14_u0aev"]
 [ext_resource type="Texture2D" uid="uid://dunmwu1wfos5i" path="res://assets/art/Pins/Pin_1_V1.png" id="14_u8p0h"]
 
@@ -211,7 +211,7 @@ position = Vector2(772, 64)
 shape = SubResource("RectangleShape2D_aquda")
 
 [node name="MainChar" parent="." unique_id=821698827 instance=ExtResource("5_p18kl")]
-position = Vector2(6656, -1035)
+position = Vector2(34, -320)
 maxFallHeightUntilReset = 1600
 
 [node name="Area2D" type="Area2D" parent="." unique_id=669398538]
@@ -280,11 +280,11 @@ position = Vector2(2167, -30)
 movables = [NodePath("../Node2D"), NodePath("../Node2D2")]
 
 [node name="Node2D" parent="." unique_id=1365967967 instance=ExtResource("12_uwuvu")]
-position = Vector2(2399, -89)
-isPlayerControlled = false
+position = Vector2(965.9995, 83)
+tube_way = 0
 
 [node name="Node2D2" parent="." unique_id=432055432 instance=ExtResource("12_uwuvu")]
-position = Vector2(2398, -320)
+position = Vector2(-1736, 318)
 
 [node name="Area2D5" type="Area2D" parent="." unique_id=865484766]
 position = Vector2(6511, -701)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dvulebuyxayhj"]
 
-[ext_resource type="Script" uid="uid://6rvnlq2ctv8q" path="res://scripts/prototypes/bird/movable_platform.gd" id="1_j63a5"]
+[ext_resource type="Script" uid="uid://6rvnlq2ctv8q" path="res://scripts/interactables/movable_platform.gd" id="1_j63a5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1jps6"]
 size = Vector2(450, 52)

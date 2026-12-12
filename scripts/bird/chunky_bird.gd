@@ -5,6 +5,8 @@ class_name ChunkyBird
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 @onready var sprite: Sprite2D = $TetoPlush
+@onready var birdSprite: AnimatedSprite2D = $BirdSprite
+
 @onready var audioPlayer: AudioStreamPlayer2D = $AudioStreamPlayer2D
 @onready var bounceRaycast: RayCast2D = $BounceRaycast
 @onready var noUpSquishingRay: RayCast2D = $NoUpSquishing
@@ -13,8 +15,9 @@ const JUMP_VELOCITY = -400.0
 @export_range(-1, 1, 1) var autoMoveDir = 1
 @export var autoMove = true
 @export var maxFallHeightUntilReset = 800
+@export var rollFramesAmount: int = 8
 
-var startingPoint: Vector2 = position
+@onready var startingPoint: Vector2 = position
 var checkpoint = startingPoint
 
 var prevVelocity: Vector2 = Vector2.ZERO
@@ -58,7 +61,7 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
-	var acceleration = velocity - prevVelocity
+	var acceleration = velocity - prevVelocity ## Unused but still here in case we need it
 	
 	if prevVelocity.y > velocity.y and prevVelocity.y > 100 and is_on_floor():
 		thump()
@@ -67,7 +70,10 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(_delta: float) -> void:
-	sprite.rotation = -deg_to_rad(startingPoint.x - position.x)
+	var rads = -deg_to_rad(startingPoint.x - position.x)
+	
+	sprite.rotation = rads
+	birdSprite.frame = ceili(rads * 1.5) % (rollFramesAmount - 1)
 
 func thump() -> void:
 	UiGlobals.shakeNextCamera = true
