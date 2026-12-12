@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://b0ohxvqxwqjva"]
 
-[ext_resource type="Script" uid="uid://cp7m3x35180ob" path="res://scripts/gameplay/prototype/pachinko/pachinko_game_prototype.gd" id="1_bg25a"]
+[ext_resource type="Script" uid="uid://cp7m3x35180ob" path="res://scripts/prototypes/pachinko/pachinko_game_prototype.gd" id="1_bg25a"]
 [ext_resource type="PackedScene" uid="uid://dwlxfa7oph4s5" path="res://scenes/generator/pin_generator.tscn" id="1_fv7ho"]
 [ext_resource type="PackedScene" uid="uid://dln2chy2h06tw" path="res://scenes/generator/ball_thrower.tscn" id="2_fv7ho"]
 [ext_resource type="Script" uid="uid://dfp1k4ufxjxys" path="res://scripts/debug/value_update.gd" id="4_h5hha"]
 [ext_resource type="PackedScene" uid="uid://dfkp6uaxmvk3y" path="res://scenes/ui/rich_text_button.tscn" id="5_3rnv6"]
 [ext_resource type="PackedScene" uid="uid://cfpy7w6w2oh3s" path="res://scenes/ui/slot.tscn" id="6_56xk5"]
 [ext_resource type="Texture2D" uid="uid://dunmwu1wfos5i" path="res://assets/art/Pins/Pin_1_V1.png" id="7_co02w"]
-[ext_resource type="Script" uid="uid://dqw38qwe2gpm6" path="res://scripts/gameplay/prototype/pachinko/bad_zone.gd" id="7_llhe1"]
+[ext_resource type="Script" uid="uid://dqw38qwe2gpm6" path="res://scripts/prototypes/pachinko/bad_zone.gd" id="7_llhe1"]
 [ext_resource type="Texture2D" uid="uid://clbnvxyxavo72" path="res://assets/art/Pins/Pin_purple.png" id="8_7qpji"]
-[ext_resource type="Texture2D" uid="uid://ct3ydkdno83er" path="res://assets/art/gameplay/ball_pointer.png" id="9_7qpji"]
+[ext_resource type="Texture2D" uid="uid://ct3ydkdno83er" path="res://assets/textures/gameplay/ball_pointer.png" id="9_7qpji"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sn0t7"]
 size = Vector2(98, 2786.125)

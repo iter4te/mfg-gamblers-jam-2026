@@ -6,9 +6,13 @@ const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 @onready var startingPoint: Vector2 = position
 @onready var sprite: Sprite2D = $TetoPlush
+@onready var audioPlayer: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 @export_range(-1, 1, 1) var autoMoveDir = 1
 @export var autoMove = true
+
+var prevVelocity: Vector2 = Vector2.ZERO
+var prevAccel: Vector2 = Vector2.ZERO
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -20,7 +24,21 @@ func _physics_process(delta: float) -> void:
 	
 	velocity.x = move_toward(velocity.x, direction * SPEED, delta * (SPEED * 0.25) * friction)
 	move_and_slide()
+	
+	var acceleration = velocity - prevVelocity
+	
+	print(prevVelocity.y)
+	if prevVelocity.y > velocity.y and prevVelocity.y > 100 and is_on_floor():
+		thump()
+	prevVelocity = velocity
+	prevAccel = acceleration
 
 
 func _process(_delta: float) -> void:
 	sprite.rotation = -deg_to_rad(startingPoint.x - position.x)
+
+func thump() -> void:
+	UiGlobals.shakeNextCamera = true
+	audioPlayer.stream = preload("uid://beuxhe83b6ki5")
+	audioPlayer.pitch_scale = randf_range(0.8, 1.2)
+	audioPlayer.play()

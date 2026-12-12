@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dfkp6uaxmvk3y"]
 
 [ext_resource type="Script" uid="uid://bylbna216xahd" path="res://scripts/ui/rich_text/rich_text_button.gd" id="1_hry2e"]
-[ext_resource type="Texture2D" uid="uid://r2jqmt7c4uu5" path="res://assets/art/ui/button_test.png" id="2_2xp01"]
+[ext_resource type="Texture2D" uid="uid://r2jqmt7c4uu5" path="res://assets/textures/ui/button_test.png" id="2_2xp01"]
 
 [node name="MarginContainer" type="MarginContainer" unique_id=1476401096]
 anchors_preset = 15
