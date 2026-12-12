@@ -388,10 +388,8 @@ maxOpeningRange = 1000.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D8" unique_id=1476281501]
 shape = SubResource("RectangleShape2D_jb7tk")
 
-<<<<<<< HEAD
 [node name="pipe" parent="." unique_id=1365967967 instance=ExtResource("6_uwuvu")]
 position = Vector2(293, -28)
-=======
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D8" unique_id=389446362]
 position = Vector2(-618.5, -126)
 shape = SubResource("RectangleShape2D_ra4nn")
@@ -444,7 +442,6 @@ texture_filter = 1
 position = Vector2(-72.49942, 108.38925)
 scale = Vector2(1.1015654, 1.1015654)
 texture = ExtResource("14_u8p0h")
->>>>>>> 20a4fb5c83f94c7b0c19b559afebeb3551836b8c
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D2" to="Area2D2" method="_on_body_entered"]
