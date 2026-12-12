@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://gr0autmmjlvp" path="res://scenes/prototypes/bouncy_platform.tscn" id="8_ytg1g"]
 [ext_resource type="Texture2D" uid="uid://b7e06uwdvrn3c" path="res://assets/art/icon.svg" id="9_m7x0s"]
 [ext_resource type="PackedScene" uid="uid://bh1j7qbkd56k2" path="res://scenes/prototypes/checkpoint.tscn" id="10_4kln3"]
-[ext_resource type="Script" path="res://scripts/gameplay/button.gd" id="11_c68yb"]
+[ext_resource type="Script" uid="uid://5jcsq0jt3h1m" path="res://scripts/gameplay/button.gd" id="11_c68yb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aquda"]
 size = Vector2(1696, 36)
@@ -282,12 +282,11 @@ position = Vector2(-53.5, -11)
 shape = SubResource("RectangleShape2D_vp3lb")
 
 [node name="Area2D3" type="Area2D" parent="." unique_id=1468636309]
-position = Vector2(1270, -699)
+position = Vector2(1251, -701)
 script = ExtResource("7_m7x0s")
-direction = 0
+direction = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=83886089]
-position = Vector2(-53.5, -11)
 shape = SubResource("RectangleShape2D_vp3lb")
 
 [node name="BouncyPlatoform" parent="." unique_id=2005614966 instance=ExtResource("8_ytg1g")]
@@ -303,10 +302,10 @@ position = Vector2(-53.5, -11)
 shape = SubResource("RectangleShape2D_vp3lb")
 
 [node name="StaticBody2D5" type="StaticBody2D" parent="." unique_id=1769428927]
-position = Vector2(5119, -234)
+position = Vector2(5309, -234)
 script = ExtResource("6_ytg1g")
 moveDirection = 0
-maxDirection = 1000.0
+maxDirection = 1500.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5" unique_id=795012101]
 position = Vector2(348, 8.5)
