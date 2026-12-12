@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b5vnkgn53pfl2" path="res://scripts/ui/spiked_band.gd" id="1_n42cx"]
 [ext_resource type="Shader" uid="uid://n03ysm3rhnxn" path="res://assets/shaders/scroll.gdshader" id="2_13cu3"]
-[ext_resource type="Texture2D" uid="uid://coqu37j22g0mn" path="res://assets/art/ui/black_menu_spike.png" id="3_nd6f5"]
+[ext_resource type="Texture2D" uid="uid://coqu37j22g0mn" path="res://assets/textures/ui/black_menu_spike.png" id="3_nd6f5"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bhunq"]
 shader = ExtResource("2_13cu3")

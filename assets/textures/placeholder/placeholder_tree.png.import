@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://coqu37j22g0mn"
-path="res://.godot/imported/black_menu_spike.png-5ff9bcfbdfc18ca2ce2183eb02d5ff03.ctex"
+uid="uid://dwvlq0jr5snmp"
+path="res://.godot/imported/placeholder_tree.png-2b1bab7749408ef5f575f405e5fb62d9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/ui/black_menu_spike.png"
-dest_files=["res://.godot/imported/black_menu_spike.png-5ff9bcfbdfc18ca2ce2183eb02d5ff03.ctex"]
+source_file="res://assets/textures/placeholder/placeholder_tree.png"
+dest_files=["res://.godot/imported/placeholder_tree.png-2b1bab7749408ef5f575f405e5fb62d9.ctex"]
 
 [params]
 

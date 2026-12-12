@@ -63,6 +63,12 @@ hit_sound = SubResource("AudioStreamWAV_15w17")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2030175767]
 shape = ExtResource("2_537rc")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1979905420]
+visible = false
+texture_filter = 1
+scale = Vector2(2.3125, 2.3125)
+texture = ExtResource("2_15w17")
+
 [node name="alternative" type="Sprite2D" parent="." unique_id=372985653]
 visible = false
 texture_filter = 1
@@ -88,6 +94,7 @@ texture = ExtResource("2_15w17")
 libraries/ = SubResource("AnimationLibrary_2qq2x")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=434146689]
+input_pickable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2014415134]
 shape = ExtResource("2_537rc")

@@ -21,6 +21,8 @@ DialogueTimingRules="*uid://dq1qgnpoowvgw"
 Global="*uid://wbv812as818a"
 Parsers="*uid://cxesldmocnc74"
 PachinkoPrototype="*uid://bq6v0wd0gb85f"
+UiGlobals="*uid://du23vao3w23gu"
+Bird="*uid://b47lxvtrx0ufs"
 
 [display]
 

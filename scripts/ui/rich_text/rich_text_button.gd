@@ -6,6 +6,7 @@ extends MarginContainer
 
 
 @export var text := ""
+@export var shakeScreen = false
 
 ### This value is the distance between the text and the button, you can make any of this numbers higher for making the button chunkier
 ### But I recommend using the Custom Minimum Size if you want to make the button taller
@@ -84,7 +85,13 @@ func _on_button_gui_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("grab"): 
 		return
 	
+	if shakeScreen:
+		UiGlobals.shakeNextCamera = true
+	
 	tween = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_BACK)
 	tween.tween_property(self, "offset_transform_scale:x", 0.99, 0.08)
 	tween.parallel().tween_property(self, "offset_transform_scale:y", 0.99, 0.08)
-	
+	var parallel = tween.parallel()
+	parallel.set_trans(Tween.TRANS_BOUNCE)
+	parallel.tween_property(self, "offset_transform_rotation", deg_to_rad(2.5), 0.05)
+	parallel.tween_property(self, "offset_transform_rotation", 0.0, 0.2)

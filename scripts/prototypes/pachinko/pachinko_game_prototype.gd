@@ -7,9 +7,6 @@ enum GameState {
 	SHOP
 }
 
-@onready var pinGen: PinGenerator = $PinGenerator
-@onready var thrower: BallThrower = $BallThrower 
-
 var currentState: GameState = GameState.PLACING
 
 func _ready() -> void:

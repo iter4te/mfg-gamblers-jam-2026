@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dwlxfa7oph4s5" path="res://scenes/generator/pin_generator.tscn" id="2_j1ffn"]
 [ext_resource type="Script" uid="uid://c123hrg7yckfc" path="res://scripts/gameplay/generator.gd" id="3_jj6pv"]
 [ext_resource type="PackedScene" uid="uid://hhj3utk51e6a" path="res://scenes/objects/ball.tscn" id="4_eqclj"]
+[ext_resource type="PackedScene" uid="uid://3gr24jc2ki0r" path="res://scenes/objects/Pachinko pins.tscn" id="5_vjviv"]
 [ext_resource type="PackedScene" uid="uid://bjvi6qorjhca7" path="res://scenes/ui/general_crt_shader.tscn" id="6_u2eua"]
 
 [sub_resource type="FontVariation" id="FontVariation_kri1i"]
