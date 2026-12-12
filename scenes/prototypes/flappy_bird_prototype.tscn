@@ -282,7 +282,7 @@ position = Vector2(2399, -89)
 isPlayerControlled = false
 
 [node name="Node2D2" parent="." unique_id=432055432 instance=ExtResource("12_uwuvu")]
-position = Vector2(2398, -320)
+position = Vector2(1396, -122)
 isPlayerControlled = false
 
 [node name="Area2D5" type="Area2D" parent="." unique_id=865484766]
