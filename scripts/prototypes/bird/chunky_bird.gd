@@ -36,6 +36,9 @@ func _physics_process(delta: float) -> void:
 	if bounceRaycast.is_colliding() and bounceRaycast.get_collider() is BouncyPlatform:
 		if prevVelocity.y > 0.0:
 			velocity.y = prevVelocity.y * -1
+			$AudioStreamPlayer.pitch_scale = randf_range(0.85, 1.25)
+			$AudioStreamPlayer.volume_db = randf_range(-9,-2)
+			$AudioStreamPlayer.play()
 	
 	Bird.allowVerticalDown = not noUpSquishingRay.is_colliding()
 	
@@ -49,8 +52,8 @@ func _physics_process(delta: float) -> void:
 	prevAccel = acceleration
 
 
-func _process(_delta: float) -> void:
-	sprite.rotation = -deg_to_rad(startingPoint.x - position.x)
+#func _process(_delta: float) -> void:
+#	sprite.rotation = -deg_to_rad(startingPoint.x - position.x)
 
 func thump() -> void:
 	UiGlobals.shakeNextCamera = true

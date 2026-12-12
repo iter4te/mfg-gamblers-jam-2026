@@ -275,15 +275,7 @@ position = Vector2(4132, -447)
 
 [node name="Button" parent="." unique_id=1701511702 node_paths=PackedStringArray("movables") instance=ExtResource("11_uwuvu")]
 position = Vector2(2167, -30)
-movables = [NodePath("../Node2D"), NodePath("../Node2D2")]
-
-[node name="Node2D" parent="." unique_id=1365967967 instance=ExtResource("12_uwuvu")]
-position = Vector2(2399, -89)
-isPlayerControlled = false
-
-[node name="Node2D2" parent="." unique_id=432055432 instance=ExtResource("12_uwuvu")]
-position = Vector2(1396, -122)
-isPlayerControlled = false
+movables = [null, null]
 
 [node name="Area2D5" type="Area2D" parent="." unique_id=865484766]
 position = Vector2(6511, -701)
