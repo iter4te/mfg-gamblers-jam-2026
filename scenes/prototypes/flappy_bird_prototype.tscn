@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://gr0autmmjlvp" path="res://scenes/prototypes/bouncy_platform.tscn" id="8_ytg1g"]
 [ext_resource type="Texture2D" uid="uid://b7e06uwdvrn3c" path="res://assets/art/icon.svg" id="9_m7x0s"]
 [ext_resource type="PackedScene" uid="uid://bh1j7qbkd56k2" path="res://scenes/prototypes/checkpoint.tscn" id="10_4kln3"]
+[ext_resource type="Script" uid="uid://5jcsq0jt3h1m" path="res://scripts/gameplay/button.gd" id="11_c68yb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aquda"]
 size = Vector2(1696, 36)
@@ -113,6 +114,9 @@ terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
 sources/0 = SubResource("TileSetAtlasSource_m7x0s")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jb7tk"]
+size = Vector2(124.86377, 27.15924)
 
 [node name="FlappyBirdPrototype" type="Node2D" unique_id=694285000]
 
@@ -246,22 +250,24 @@ position = Vector2(22, -644)
 shape = SubResource("RectangleShape2D_sl2tn")
 
 [node name="Pipe5" type="Node2D" parent="." unique_id=1023791254]
-position = Vector2(1859, -107)
+position = Vector2(1851, 195)
 script = ExtResource("6_ytg1g")
+isPlayerControlled = false
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="Pipe5" unique_id=15571283]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pipe5/StaticBody2D2" unique_id=96180633]
-position = Vector2(22, -112)
+position = Vector2(28, -247)
 shape = SubResource("RectangleShape2D_sl2tn")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Pipe5/StaticBody2D2" unique_id=1361494251]
-position = Vector2(22, -644)
+position = Vector2(27, -500)
 shape = SubResource("RectangleShape2D_sl2tn")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=669398538]
 position = Vector2(1212, -25)
 script = ExtResource("7_m7x0s")
+direction = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2016188233]
 position = Vector2(-53.5, -11)
@@ -325,7 +331,18 @@ tile_set = SubResource("TileSet_sl2tn")
 [node name="Checkpoint" parent="." unique_id=1074305595 instance=ExtResource("10_4kln3")]
 position = Vector2(4132, -447)
 
+[node name="Area2D5" type="Area2D" parent="." unique_id=1875968429 node_paths=PackedStringArray("movables")]
+position = Vector2(1719.5681, -15.42038)
+script = ExtResource("11_c68yb")
+movables = [NodePath("../Pipe5")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D5" unique_id=689561472]
+position = Vector2(-29.568115, -9.57962)
+shape = SubResource("RectangleShape2D_jb7tk")
+
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D2" to="Area2D2" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D3" to="Area2D3" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D4" to="Area2D4" method="_on_body_entered"]
+[connection signal="body_shape_entered" from="Area2D5" to="Area2D5" method="_on_body_shape_entered"]
+[connection signal="body_shape_exited" from="Area2D5" to="Area2D5" method="_on_body_shape_exited"]
