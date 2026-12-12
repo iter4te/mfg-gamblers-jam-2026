@@ -281,7 +281,6 @@ movables = [NodePath("../Node2D"), NodePath("../Node2D2")]
 
 [node name="Node2D" parent="." unique_id=1365967967 instance=ExtResource("12_uwuvu")]
 position = Vector2(965.9995, 83)
-tube_way = 0
 
 [node name="Node2D2" parent="." unique_id=432055432 instance=ExtResource("12_uwuvu")]
 position = Vector2(-1736, 318)

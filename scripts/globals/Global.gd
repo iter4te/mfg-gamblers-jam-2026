@@ -7,5 +7,5 @@ extends Node
 
 var money:int = 10
 
-func get_parsed_money() -> String:
-	return Parsers.parse_money(money)
+#func get_parsed_money() -> String:
+#	return Parsers.parse_money(money)
