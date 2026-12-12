@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="MFG Gamblers jam 2026"
-run/main_scene="uid://bonh2tpurcyrg"
+run/main_scene="uid://b7hp34jl8wraj"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://assets/art/icon.svg"
 

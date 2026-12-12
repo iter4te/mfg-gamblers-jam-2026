@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://du15082ibvlmc"]
+
+[ext_resource type="Script" uid="uid://dq68yh24lmam" path="res://scripts/modules/button_interactable_module.gd" id="1_l8g48"]
+
+[node name="ButtonInteractableModule" type="Node" unique_id=1150573948]
+script = ExtResource("1_l8g48")

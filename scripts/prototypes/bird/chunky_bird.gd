@@ -12,6 +12,7 @@ const JUMP_VELOCITY = -400.0
 
 @export_range(-1, 1, 1) var autoMoveDir = 1
 @export var autoMove = true
+@export var maxFallHeightUntilReset = 800
 
 var startingPoint: Vector2 = position
 var checkpoint = startingPoint
@@ -20,7 +21,7 @@ var prevVelocity: Vector2 = Vector2.ZERO
 var prevAccel: Vector2 = Vector2.ZERO
 
 func _physics_process(delta: float) -> void:
-	if position.y > 800:
+	if position.y > maxFallHeightUntilReset:
 		goToCheckpoint()
 	
 	
