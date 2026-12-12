@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://dln2chy2h06tw"]
-
-[ext_resource type="Script" uid="uid://scvbrtf8v5uy" path="res://scripts/prototypes/pachinko/ball_thrower.gd" id="1_n2c14"]
-
-[node name="BallThrower" type="Node2D" unique_id=1184557978]
-script = ExtResource("1_n2c14")
