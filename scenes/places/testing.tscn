@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bonh2tpurcyrg"]
 
+[ext_resource type="Texture2D" uid="uid://dawncx2hm8074" path="res://assets/art/1.jpg.webp" id="1_8mteh"]
 [ext_resource type="Script" uid="uid://dmjwb62fef53v" path="res://scripts/ui/total_points_in_game.gd" id="1_shjfg"]
+[ext_resource type="PackedScene" uid="uid://dwlxfa7oph4s5" path="res://scenes/generator/pin_generator.tscn" id="2_j1ffn"]
 [ext_resource type="Script" uid="uid://c123hrg7yckfc" path="res://scripts/gameplay/generator.gd" id="3_jj6pv"]
 [ext_resource type="PackedScene" uid="uid://hhj3utk51e6a" path="res://scenes/objects/ball.tscn" id="4_eqclj"]
 [ext_resource type="PackedScene" uid="uid://3gr24jc2ki0r" path="res://scenes/objects/Pachinko pins.tscn" id="5_vjviv"]
@@ -23,6 +25,11 @@ size = Vector2(127, 894)
 size = Vector2(1836, 42.5)
 
 [node name="Node2D" type="Node2D" unique_id=382967611]
+
+[node name="1_jpg" type="Sprite2D" parent="." unique_id=1176296043]
+position = Vector2(695.50006, 622.49994)
+scale = Vector2(4.81875, 4.811111)
+texture = ExtResource("1_8mteh")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1199126491]
 
@@ -61,221 +68,10 @@ size_flags_vertical = 0
 text = "Lorem ipsum"
 label_settings = SubResource("LabelSettings_tsy18")
 
-[node name="pachinko pins" type="Node2D" parent="." unique_id=1758198688]
-position = Vector2(175, 118)
-rotation = -3.1415925
-
-[node name="StaticBody2D" parent="pachinko pins" unique_id=1600602952 instance=ExtResource("5_vjviv")]
-position = Vector2(-0.0001373291, -899.99963)
-rotation = -3.1415925
-
-[node name="StaticBody2D2" parent="pachinko pins" unique_id=599683078 instance=ExtResource("5_vjviv")]
-position = Vector2(-150.00014, -899.99963)
-rotation = -3.1415925
-
-[node name="StaticBody2D3" parent="pachinko pins" unique_id=1325127147 instance=ExtResource("5_vjviv")]
-position = Vector2(-300.00012, -899.99963)
-rotation = -3.1415925
-
-[node name="StaticBody2D4" parent="pachinko pins" unique_id=2078322527 instance=ExtResource("5_vjviv")]
-position = Vector2(-450.00018, -899.99963)
-rotation = -3.1415925
-
-[node name="StaticBody2D5" parent="pachinko pins" unique_id=1201022332 instance=ExtResource("5_vjviv")]
-position = Vector2(-600.0002, -899.9997)
-rotation = -3.1415925
-
-[node name="StaticBody2D6" parent="pachinko pins" unique_id=233223976 instance=ExtResource("5_vjviv")]
-position = Vector2(-750.0002, -899.99976)
-rotation = -3.1415925
-
-[node name="StaticBody2D7" parent="pachinko pins" unique_id=1368789961 instance=ExtResource("5_vjviv")]
-position = Vector2(-900.0001, -899.9997)
-rotation = -3.1415925
-
-[node name="StaticBody2D8" parent="pachinko pins" unique_id=950905086 instance=ExtResource("5_vjviv")]
-position = Vector2(-1050.0001, -899.99976)
-rotation = -3.1415925
-
-[node name="StaticBody2D9" parent="pachinko pins" unique_id=1028673889 instance=ExtResource("5_vjviv")]
-position = Vector2(-75.00018, -749.9996)
-rotation = -3.1415925
-
-[node name="StaticBody2D10" parent="pachinko pins" unique_id=1772789608 instance=ExtResource("5_vjviv")]
-position = Vector2(-225.00017, -749.99963)
-rotation = -3.1415925
-
-[node name="StaticBody2D11" parent="pachinko pins" unique_id=171696665 instance=ExtResource("5_vjviv")]
-position = Vector2(-375.00018, -749.9997)
-rotation = -3.1415925
-
-[node name="StaticBody2D12" parent="pachinko pins" unique_id=1435619116 instance=ExtResource("5_vjviv")]
-position = Vector2(-525.0002, -749.99963)
-rotation = -3.1415925
-
-[node name="StaticBody2D13" parent="pachinko pins" unique_id=519754405 instance=ExtResource("5_vjviv")]
-position = Vector2(-675.0001, -749.9997)
-rotation = -3.1415925
-
-[node name="StaticBody2D14" parent="pachinko pins" unique_id=1520829995 instance=ExtResource("5_vjviv")]
-position = Vector2(-825.0002, -749.99976)
-rotation = -3.1415925
-
-[node name="StaticBody2D15" parent="pachinko pins" unique_id=384050521 instance=ExtResource("5_vjviv")]
-position = Vector2(-975.0001, -749.99976)
-rotation = -3.1415925
-
-[node name="StaticBody2D16" parent="pachinko pins" unique_id=54740027 instance=ExtResource("5_vjviv")]
-position = Vector2(-9.1552734e-05, -599.99963)
-rotation = -3.1415925
-
-[node name="StaticBody2D17" parent="pachinko pins" unique_id=279654913 instance=ExtResource("5_vjviv")]
-position = Vector2(-150.00017, -599.9996)
-rotation = -3.1415925
-
-[node name="StaticBody2D18" parent="pachinko pins" unique_id=1281707305 instance=ExtResource("5_vjviv")]
-position = Vector2(-300.00018, -599.9997)
-rotation = -3.1415925
-
-[node name="StaticBody2D19" parent="pachinko pins" unique_id=1838958211 instance=ExtResource("5_vjviv")]
-position = Vector2(-450.00018, -599.99963)
-rotation = -3.1415925
-
-[node name="StaticBody2D20" parent="pachinko pins" unique_id=1176433302 instance=ExtResource("5_vjviv")]
-position = Vector2(-600.00024, -599.9997)
-rotation = -3.1415925
-
-[node name="StaticBody2D21" parent="pachinko pins" unique_id=1362120770 instance=ExtResource("5_vjviv")]
-position = Vector2(-750.00024, -599.99976)
-rotation = -3.1415925
-
-[node name="StaticBody2D22" parent="pachinko pins" unique_id=84368899 instance=ExtResource("5_vjviv")]
-position = Vector2(-900.00024, -599.9997)
-rotation = -3.1415925
-
-[node name="StaticBody2D23" parent="pachinko pins" unique_id=898870257 instance=ExtResource("5_vjviv")]
-position = Vector2(-1050.0002, -599.99976)
-rotation = -3.1415925
-
-[node name="StaticBody2D24" parent="pachinko pins" unique_id=1930977294 instance=ExtResource("5_vjviv")]
-position = Vector2(-75.0002, -449.9996)
-rotation = -3.1415925
-
-[node name="StaticBody2D25" parent="pachinko pins" unique_id=876408773 instance=ExtResource("5_vjviv")]
-position = Vector2(-225.0002, -449.99966)
-rotation = -3.1415925
-
-[node name="StaticBody2D26" parent="pachinko pins" unique_id=2014122815 instance=ExtResource("5_vjviv")]
-position = Vector2(-375.00018, -449.99973)
-rotation = -3.1415925
-
-[node name="StaticBody2D27" parent="pachinko pins" unique_id=968034165 instance=ExtResource("5_vjviv")]
-position = Vector2(-525.0002, -449.99966)
-rotation = -3.1415925
-
-[node name="StaticBody2D28" parent="pachinko pins" unique_id=126333978 instance=ExtResource("5_vjviv")]
-position = Vector2(-675.0002, -449.99973)
-rotation = -3.1415925
-
-[node name="StaticBody2D29" parent="pachinko pins" unique_id=733216196 instance=ExtResource("5_vjviv")]
-position = Vector2(-825.0002, -449.99985)
-rotation = -3.1415925
-
-[node name="StaticBody2D30" parent="pachinko pins" unique_id=262410474 instance=ExtResource("5_vjviv")]
-position = Vector2(-975.00024, -449.99973)
-rotation = -3.1415925
-
-[node name="StaticBody2D31" parent="pachinko pins" unique_id=879417390 instance=ExtResource("5_vjviv")]
-position = Vector2(-4.5776367e-05, -299.99963)
-rotation = -3.1415925
-
-[node name="StaticBody2D32" parent="pachinko pins" unique_id=308344862 instance=ExtResource("5_vjviv")]
-position = Vector2(-150.00017, -299.99966)
-rotation = -3.1415925
-
-[node name="StaticBody2D33" parent="pachinko pins" unique_id=1329510431 instance=ExtResource("5_vjviv")]
-position = Vector2(-300.00018, -299.99966)
-rotation = -3.1415925
-
-[node name="StaticBody2D34" parent="pachinko pins" unique_id=1785660625 instance=ExtResource("5_vjviv")]
-position = Vector2(-450.00018, -299.9997)
-rotation = -3.1415925
-
-[node name="StaticBody2D35" parent="pachinko pins" unique_id=833258057 instance=ExtResource("5_vjviv")]
-position = Vector2(-600.0002, -299.99973)
-rotation = -3.1415925
-
-[node name="StaticBody2D36" parent="pachinko pins" unique_id=2103869171 instance=ExtResource("5_vjviv")]
-position = Vector2(-750.0002, -299.99976)
-rotation = -3.1415925
-
-[node name="StaticBody2D37" parent="pachinko pins" unique_id=451060429 instance=ExtResource("5_vjviv")]
-position = Vector2(-900.00024, -299.99976)
-rotation = -3.1415925
-
-[node name="StaticBody2D38" parent="pachinko pins" unique_id=434239503 instance=ExtResource("5_vjviv")]
-position = Vector2(-1050.0002, -299.9998)
-rotation = -3.1415925
-
-[node name="StaticBody2D39" parent="pachinko pins" unique_id=1298710977 instance=ExtResource("5_vjviv")]
-position = Vector2(-75.00021, -149.99963)
-rotation = -3.1415925
-
-[node name="StaticBody2D40" parent="pachinko pins" unique_id=1089913131 instance=ExtResource("5_vjviv")]
-position = Vector2(-225.0002, -149.99966)
-rotation = -3.1415925
-
-[node name="StaticBody2D41" parent="pachinko pins" unique_id=1192549169 instance=ExtResource("5_vjviv")]
-position = Vector2(-375.00024, -149.9997)
-rotation = -3.1415925
-
-[node name="StaticBody2D42" parent="pachinko pins" unique_id=1566905909 instance=ExtResource("5_vjviv")]
-position = Vector2(-525.00024, -149.9997)
-rotation = -3.1415925
-
-[node name="StaticBody2D43" parent="pachinko pins" unique_id=2046515189 instance=ExtResource("5_vjviv")]
-position = Vector2(-675.0002, -149.99973)
-rotation = -3.1415925
-
-[node name="StaticBody2D44" parent="pachinko pins" unique_id=1643835106 instance=ExtResource("5_vjviv")]
-position = Vector2(-825.0002, -149.99976)
-rotation = -3.1415925
-
-[node name="StaticBody2D45" parent="pachinko pins" unique_id=198051321 instance=ExtResource("5_vjviv")]
-position = Vector2(-975.0001, -149.99979)
-rotation = -3.1415925
-
-[node name="StaticBody2D46" parent="pachinko pins" unique_id=1652101409 instance=ExtResource("5_vjviv")]
-position = Vector2(0, 0.00036621094)
-rotation = -3.1415925
-
-[node name="StaticBody2D47" parent="pachinko pins" unique_id=1881784422 instance=ExtResource("5_vjviv")]
-position = Vector2(-150.0002, 0.00032806396)
-rotation = -3.1415925
-
-[node name="StaticBody2D48" parent="pachinko pins" unique_id=1854724550 instance=ExtResource("5_vjviv")]
-position = Vector2(-300.00018, 0.00035095215)
-rotation = -3.1415925
-
-[node name="StaticBody2D49" parent="pachinko pins" unique_id=1678203398 instance=ExtResource("5_vjviv")]
-position = Vector2(-450.00018, 0.00031280518)
-rotation = -3.1415925
-
-[node name="StaticBody2D50" parent="pachinko pins" unique_id=1648292274 instance=ExtResource("5_vjviv")]
-position = Vector2(-600.0002, 0.0002746582)
-rotation = -3.1415925
-
-[node name="StaticBody2D51" parent="pachinko pins" unique_id=447687278 instance=ExtResource("5_vjviv")]
-position = Vector2(-750.0002, 0.00023651123)
-rotation = -3.1415925
-
-[node name="StaticBody2D52" parent="pachinko pins" unique_id=742680655 instance=ExtResource("5_vjviv")]
-position = Vector2(-900.00024, 0.0002593994)
-rotation = -3.1415925
-
-[node name="StaticBody2D53" parent="pachinko pins" unique_id=1488917264 instance=ExtResource("5_vjviv")]
-position = Vector2(-1050.0001, 0.00022125244)
-rotation = -3.1415925
+[node name="PinGenerator" parent="." unique_id=1536771558 instance=ExtResource("2_j1ffn")]
+position = Vector2(176, 192)
+pinWidth = 8
+pinHeight = 7
 
 [node name="structures" type="StaticBody2D" parent="." unique_id=1699907864]
 
