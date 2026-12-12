@@ -39,8 +39,10 @@ func _physics_process(delta: float) -> void:
 		direction = autoMoveDir
 	
 	if bounceRaycast.is_colliding():
-		if  bounceRaycast.get_collider() is BouncyPlatform and prevVelocity.y > 0.0:
+		if bounceRaycast.get_collider() is BouncyPlatform and prevVelocity.y > 0.0:
 			velocity.y = prevVelocity.y * -1
+			var platform: BouncyPlatform = bounceRaycast.get_collider()
+			platform.doBoing(self)
 		
 		if bounceRaycast.get_collider() is MovablePlatform:
 			var platform: MovablePlatform = bounceRaycast.get_collider()
