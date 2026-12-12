@@ -6,7 +6,6 @@ enum MoveDirection {
 	VERTICAL
 }
 
-<<<<<<< HEAD
 enum TUBE_way{
 	TOP,
 	BOTTOM,
@@ -20,39 +19,20 @@ enum TUBE_way{
 
 var startingPos: Vector2 = position
 var velocity: Vector2 = Vector2.ZERO
-=======
-@onready var startingPos: Vector2 = position
-
->>>>>>> 20a4fb5c83f94c7b0c19b559afebeb3551836b8c
 @export var moveDirection = MoveDirection.VERTICAL
 @export var maxDirection = 350.0
 @export var moveSpeed = 300.0
 @export_category("Button Interaction Properties")
 @export var isPlayerControlled = true
-<<<<<<< HEAD
 @export var tube_way:TUBE_way = TUBE_way.BOTH
 
-=======
 @export var invertOpeningDirection = false
 @export var maxOpeningRange: float = 200
 @export var antiCrushingLength: float = 82.0
->>>>>>> 20a4fb5c83f94c7b0c19b559afebeb3551836b8c
 
 var open = false
 var antiCrushRay: RayCast2D = RayCast2D.new()
-var velocity: Vector2 = Vector2.ZERO
 
-
-func _ready() -> void:
-	if isPlayerControlled:
-		return
-	
-	var x = antiCrushingLength * get_invert_value()
-	var y = antiCrushingLength * -get_invert_value()
-	
-	var offset = Vector2((x if moveDirection == MoveDirection.HORIZONTAL else 0.0), (y if moveDirection == MoveDirection.VERTICAL else 0.0))
-	antiCrushRay.target_position = offset
-	add_child(antiCrushRay)
 
 func _ready() -> void:
 	if tube_way == TUBE_way.BOTH:
@@ -66,7 +46,16 @@ func _ready() -> void:
 	elif tube_way == TUBE_way.BOTTOM:
 		tube_down.show()
 		collision_shape_2d.show()
-
+	
+	if isPlayerControlled:
+		return
+	
+	var x = antiCrushingLength * get_invert_value()
+	var y = antiCrushingLength * -get_invert_value()
+	
+	var offset = Vector2((x if moveDirection == MoveDirection.HORIZONTAL else 0.0), (y if moveDirection == MoveDirection.VERTICAL else 0.0))
+	antiCrushRay.target_position = offset
+	add_child(antiCrushRay)
 
 func _physics_process(delta: float) -> void:
 
