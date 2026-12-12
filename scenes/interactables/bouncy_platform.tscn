@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://j7yyescxxyk0" path="res://scripts/interactables/bouncy_platform.gd" id="1_7jrds"]
 [ext_resource type="Texture2D" uid="uid://c5y7mjhe2vexv" path="res://assets/art/bouncy.png" id="2_wi5hy"]
+[ext_resource type="AudioStream" uid="uid://diposm5gj5ifr" path="res://assets/sounds/boing.mp3" id="3_436oy"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7jrds"]
 bounce = 49.05
@@ -20,3 +21,6 @@ texture = ExtResource("2_wi5hy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=232248456]
 shape = SubResource("RectangleShape2D_46ayh")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=208265172]
+stream = ExtResource("3_436oy")

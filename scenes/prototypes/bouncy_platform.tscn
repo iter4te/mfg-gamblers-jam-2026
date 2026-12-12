@@ -9,6 +9,9 @@ bounce = 49.05
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_46ayh"]
 size = Vector2(620, 46)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tsy18"]
+size = Vector2(618, 78)
+
 [node name="BouncyPlatoform" type="StaticBody2D" unique_id=2005614966]
 physics_material_override = SubResource("PhysicsMaterial_7jrds")
 script = ExtResource("1_7jrds")
@@ -20,3 +23,8 @@ texture = ExtResource("2_wi5hy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=232248456]
 shape = SubResource("RectangleShape2D_46ayh")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=140998434]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1467472810]
+shape = SubResource("RectangleShape2D_tsy18")
