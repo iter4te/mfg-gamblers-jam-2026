@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c2yjsllviubmq"]
+
+[ext_resource type="Script" uid="uid://5jcsq0jt3h1m" path="res://scripts/gameplay/button.gd" id="1_ufqlp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u77kr"]
+size = Vector2(124.86377, 27.15924)
+
+[node name="Button" type="Area2D" unique_id=1701511702]
+script = ExtResource("1_ufqlp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=451298735]
+shape = SubResource("RectangleShape2D_u77kr")
+
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
+[connection signal="body_shape_exited" from="." to="." method="_on_body_shape_exited"]

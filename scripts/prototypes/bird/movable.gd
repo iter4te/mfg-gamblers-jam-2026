@@ -6,14 +6,32 @@ enum MoveDirection {
 	VERTICAL
 }
 
-var startingPos: Vector2 = position
-var velocity: Vector2 = Vector2.ZERO
+@onready var startingPos: Vector2 = position
+
 @export var moveDirection = MoveDirection.VERTICAL
 @export var maxDirection = 350.0
 @export var moveSpeed = 300.0
+@export_category("Button Interaction Properties")
 @export var isPlayerControlled = true
+@export var invertOpeningDirection = false
+@export var maxOpeningRange: float = 200
+@export var antiCrushingLength: float = 82.0
 
 var open = false
+var antiCrushRay: RayCast2D = RayCast2D.new()
+var velocity: Vector2 = Vector2.ZERO
+
+
+func _ready() -> void:
+	if isPlayerControlled:
+		return
+	
+	var x = antiCrushingLength * get_invert_value()
+	var y = antiCrushingLength * -get_invert_value()
+	
+	var offset = Vector2((x if moveDirection == MoveDirection.HORIZONTAL else 0.0), (y if moveDirection == MoveDirection.VERTICAL else 0.0))
+	antiCrushRay.target_position = offset
+	add_child(antiCrushRay)
 
 func _physics_process(delta: float) -> void:
 	if not isPlayerControlled:
@@ -42,6 +60,24 @@ func _physics_process(delta: float) -> void:
 	if position.y <= startingPos.y - maxDirection or position.y >= startingPos.y + maxDirection:
 		velocity.y = 0.0
 
+func _on_button_interactable_module_pressing(delta: float) -> void:
+	var target = startingPos
+	var mul = get_invert_value()
+	if moveDirection == MoveDirection.VERTICAL:
+		target.y += maxOpeningRange * mul
+	else:
+		target.x += maxOpeningRange * mul
+	
+	if antiCrushRay.is_colliding() and antiCrushRay.get_collider() is ChunkyBird:
+		return
+	position = position.move_toward(target, moveSpeed * delta)
 
-func on_button_process(delta: float) -> void:
-	position.y += delta * 200
+
+func _on_button_interactable_module_unpressing(delta: float) -> void:
+	var target = startingPos
+	
+	position = position.move_toward(target, moveSpeed * delta)
+
+
+func get_invert_value() -> float:
+	return -1 if invertOpeningDirection else 1
