@@ -20,6 +20,8 @@ var checkpoint = startingPoint
 var prevVelocity: Vector2 = Vector2.ZERO
 var prevAccel: Vector2 = Vector2.ZERO
 
+var isOnMovablePlatform = false
+
 func _physics_process(delta: float) -> void:
 	if position.y > maxFallHeightUntilReset:
 		goToCheckpoint()
@@ -27,16 +29,31 @@ func _physics_process(delta: float) -> void:
 	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	var direction := Input.get_axis("ui_left", "ui_right")
+	
+	var inputDir := Input.get_axis("ui_left", "ui_right")
+	var direction := inputDir
 	if autoMove:
 		direction = autoMoveDir
-	var friction = 1.5 if direction == 0 else 1.0
 	
-	velocity.x = move_toward(velocity.x, direction * SPEED, delta * (SPEED * 0.25) * friction)
-	if bounceRaycast.is_colliding() and bounceRaycast.get_collider() is BouncyPlatform:
-		if prevVelocity.y > 0.0:
+	if bounceRaycast.is_colliding():
+		if  bounceRaycast.get_collider() is BouncyPlatform and prevVelocity.y > 0.0:
 			velocity.y = prevVelocity.y * -1
+		
+		if bounceRaycast.get_collider() is MovablePlatform:
+			var platform: MovablePlatform = bounceRaycast.get_collider()
+			platform.canMove = true
+			isOnMovablePlatform = true
+			direction = 0
+			
+			if platform.is_valid_movement(ceil(inputDir)):
+				direction = inputDir
+		else:
+			isOnMovablePlatform = false
+	else:
+		isOnMovablePlatform = false
 	
+	var friction = 1.5 if direction == 0 else 1.0
+	velocity.x = move_toward(velocity.x, direction * SPEED, delta * (SPEED * 0.25) * friction)
 	Bird.allowVerticalDown = not noUpSquishingRay.is_colliding()
 	
 	move_and_slide()

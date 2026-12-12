@@ -29,6 +29,10 @@ Bird="*uid://b47lxvtrx0ufs"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+stops_bird=""
+
 [input]
 
 grab={

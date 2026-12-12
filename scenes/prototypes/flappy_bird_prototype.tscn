@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://bh1j7qbkd56k2" path="res://scenes/prototypes/checkpoint.tscn" id="10_4kln3"]
 [ext_resource type="PackedScene" uid="uid://c2yjsllviubmq" path="res://scenes/objects/button.tscn" id="11_uwuvu"]
 [ext_resource type="PackedScene" uid="uid://c3q3hhvbnu303" path="res://scenes/prototypes/pipe.tscn" id="12_uwuvu"]
+[ext_resource type="PackedScene" uid="uid://dvulebuyxayhj" path="res://scenes/prototypes/movable_platform.tscn" id="13_rigvv"]
+[ext_resource type="Texture2D" uid="uid://ct3ydkdno83er" path="res://assets/textures/gameplay/ball_pointer.png" id="14_u0aev"]
 [ext_resource type="Texture2D" uid="uid://dunmwu1wfos5i" path="res://assets/art/Pins/Pin_1_V1.png" id="14_u8p0h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aquda"]
@@ -209,7 +211,7 @@ position = Vector2(772, 64)
 shape = SubResource("RectangleShape2D_aquda")
 
 [node name="MainChar" parent="." unique_id=821698827 instance=ExtResource("5_p18kl")]
-position = Vector2(-8, -170)
+position = Vector2(6656, -1035)
 maxFallHeightUntilReset = 1600
 
 [node name="Area2D" type="Area2D" parent="." unique_id=669398538]
@@ -283,7 +285,6 @@ isPlayerControlled = false
 
 [node name="Node2D2" parent="." unique_id=432055432 instance=ExtResource("12_uwuvu")]
 position = Vector2(2398, -320)
-isPlayerControlled = false
 
 [node name="Area2D5" type="Area2D" parent="." unique_id=865484766]
 position = Vector2(6511, -701)
@@ -326,7 +327,7 @@ shape = SubResource("RectangleShape2D_u8p0h")
 
 [node name="Button2" parent="." unique_id=313293533 node_paths=PackedStringArray("movables") instance=ExtResource("11_uwuvu")]
 position = Vector2(5213, -788)
-movables = [null]
+movables = [NodePath("../Node2D2")]
 
 [node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1071618970]
 position = Vector2(5118.4995, -1005.3893)
@@ -340,6 +341,15 @@ texture_filter = 1
 position = Vector2(-72.49942, 108.38925)
 scale = Vector2(1.1015654, 1.1015654)
 texture = ExtResource("14_u8p0h")
+
+[node name="MovablePlatform" parent="." unique_id=1478772833 instance=ExtResource("13_rigvv")]
+position = Vector2(7082, -915)
+maxTravelDistance = 1000.0
+
+[node name="BallPointer" type="Sprite2D" parent="." unique_id=628719529]
+position = Vector2(8082, -674)
+scale = Vector2(6.375002, 6.1093755)
+texture = ExtResource("14_u0aev")
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D2" to="Area2D2" method="_on_body_entered"]

@@ -22,7 +22,7 @@ var open = false
 var antiCrushRay: RayCast2D = RayCast2D.new()
 
 
-func _ready() -> void:	
+func _ready() -> void:
 	if isPlayerControlled:
 		return
 	
