@@ -1,3 +1,8 @@
 [gd_scene format=3 uid="uid://gqkg7lmjjob5"]
 
+[ext_resource type="PackedScene" uid="uid://bn8myj7lgn5va" path="res://scenes/prototypes/bird_char.tscn" id="1_msw6f"]
+
 [node name="MainLevel" type="Node2D" unique_id=254997917]
+
+[node name="MainChar" parent="." unique_id=821698827 instance=ExtResource("1_msw6f")]
+position = Vector2(0, -158)
