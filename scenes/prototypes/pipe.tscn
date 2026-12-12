@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c3q3hhvbnu303"]
+
+[ext_resource type="Script" uid="uid://cbfy62o0ugx1c" path="res://scripts/prototypes/bird/movable.gd" id="6_aaa84"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tsy18"]
+size = Vector2(44, 158)
+
+[node name="Node2D" type="Node2D" unique_id=1365967967]
+script = ExtResource("6_aaa84")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=328448026]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1337411065]
+shape = SubResource("RectangleShape2D_tsy18")
