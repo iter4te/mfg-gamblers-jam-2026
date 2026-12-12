@@ -1,0 +1,21 @@
+extends Area2D
+
+@export var holdTrigger = false
+@export var movables: Array[Movable]
+var pressed = false
+
+func _on_body_shape_entered(_body_rid: RID, _body: Node2D, _body_shape_index: int, _local_shape_index: int) -> void:
+	pressed = true
+
+
+func _on_body_shape_exited(_body_rid: RID, _body: Node2D, _body_shape_index: int, _local_shape_index: int) -> void:
+	if not holdTrigger:
+		pressed = false
+
+
+func _physics_process(delta: float) -> void:
+	if not pressed:
+		return
+	
+	for node in movables:
+		node.on_button_process(delta)
