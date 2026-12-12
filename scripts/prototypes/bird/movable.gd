@@ -1,10 +1,21 @@
 extends Node2D
-class_name Movable
+
 
 enum MoveDirection {
 	HORIZONTAL,
 	VERTICAL
 }
+
+enum TUBE_way{
+	TOP,
+	BOTTOM,
+	BOTH
+}
+
+@onready var tube_up: Node2D = $"tube up"
+@onready var tube_down: Node2D = $"tube down"
+@onready var collision_shape_2d_2: CollisionShape2D = $StaticBody2D/CollisionShape2D2
+@onready var collision_shape_2d: CollisionShape2D = $StaticBody2D/CollisionShape2D
 
 var startingPos: Vector2 = position
 var velocity: Vector2 = Vector2.ZERO
@@ -12,10 +23,28 @@ var velocity: Vector2 = Vector2.ZERO
 @export var maxDirection = 350.0
 @export var moveSpeed = 300.0
 @export var isPlayerControlled = true
+@export var tube_way:TUBE_way = TUBE_way.BOTH
+
 
 var open = false
 
+func _ready() -> void:
+	if tube_way == TUBE_way.BOTH:
+		tube_up.show()
+		tube_down.show()
+		collision_shape_2d.show()
+		collision_shape_2d_2.show()
+	elif tube_way == TUBE_way.TOP:
+		tube_up.show()
+		collision_shape_2d_2.show()
+	elif tube_way == TUBE_way.BOTTOM:
+		tube_down.show()
+		collision_shape_2d.show()
+
+
 func _physics_process(delta: float) -> void:
+
+
 	if not isPlayerControlled:
 		return
 	

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dktfde3g415nj" path="res://assets/textures/placeholder/bench.png" id="3_m7x0s"]
 [ext_resource type="Texture2D" uid="uid://b3nwpmbky1oim" path="res://assets/textures/placeholder/flock of birds.png" id="4_4kln3"]
 [ext_resource type="PackedScene" uid="uid://bn8myj7lgn5va" path="res://scenes/prototypes/bird_char.tscn" id="5_p18kl"]
+[ext_resource type="PackedScene" uid="uid://c3q3hhvbnu303" path="res://scenes/prototypes/pipe.tscn" id="6_uwuvu"]
 [ext_resource type="Script" uid="uid://cbfy62o0ugx1c" path="res://scripts/prototypes/bird/movable.gd" id="6_ytg1g"]
 [ext_resource type="Script" uid="uid://bqnbu2hf3f76j" path="res://scripts/prototypes/bird/flipper.gd" id="7_m7x0s"]
 [ext_resource type="PackedScene" uid="uid://gr0autmmjlvp" path="res://scenes/prototypes/bouncy_platform.tscn" id="8_ytg1g"]
@@ -207,20 +208,6 @@ shape = SubResource("RectangleShape2D_aquda")
 [node name="MainChar" parent="." unique_id=821698827 instance=ExtResource("5_p18kl")]
 position = Vector2(-8, -170)
 
-[node name="Pipe" type="Node2D" parent="." unique_id=1613271124]
-position = Vector2(268, -3)
-script = ExtResource("6_ytg1g")
-
-[node name="StaticBody2D2" type="StaticBody2D" parent="Pipe" unique_id=8967239]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pipe/StaticBody2D2" unique_id=171474963]
-position = Vector2(22, -112)
-shape = SubResource("RectangleShape2D_sl2tn")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Pipe/StaticBody2D2" unique_id=1596834574]
-position = Vector2(22, -644)
-shape = SubResource("RectangleShape2D_sl2tn")
-
 [node name="Pipe3" type="Node2D" parent="." unique_id=383599879]
 position = Vector2(911, -129)
 script = ExtResource("6_ytg1g")
@@ -337,6 +324,9 @@ movables = [NodePath("../Pipe5")]
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D5" unique_id=689561472]
 position = Vector2(-29.568115, -9.57962)
 shape = SubResource("RectangleShape2D_jb7tk")
+
+[node name="pipe" parent="." unique_id=1365967967 instance=ExtResource("6_uwuvu")]
+position = Vector2(293, -28)
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D2" to="Area2D2" method="_on_body_entered"]
