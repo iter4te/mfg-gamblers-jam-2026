@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bexvu7djxbngs"
-path="res://.godot/imported/MFG_Tilemap.png-38c7148f9f0546dfbc183b984a528771.ctex"
+uid="uid://dplg1f6mel8rl"
+path="res://.godot/imported/MFG_Decorations_Tilemap.png-b74ce9d42baa97690e8097424df1f542.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/level/MFG_Tilemap.png"
-dest_files=["res://.godot/imported/MFG_Tilemap.png-38c7148f9f0546dfbc183b984a528771.ctex"]
+source_file="res://assets/textures/tilemaps/MFG_Decorations_Tilemap.png"
+dest_files=["res://.godot/imported/MFG_Decorations_Tilemap.png-b74ce9d42baa97690e8097424df1f542.ctex"]
 
 [params]
 

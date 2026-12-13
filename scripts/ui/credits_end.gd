@@ -7,7 +7,7 @@ var developers: Array[String] = [
 	"realflayer (Developer)",
 	"Yeah / or (Artist)",
 	"iter4te (Developer)",
-	"Nathan_Krakops (Ideas and idea organization)",
+	"Nathan_Krakops (Organization, Developer)",
 	"JCleo2 (Artist)"
 ]
 

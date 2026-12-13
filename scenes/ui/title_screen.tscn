@@ -130,13 +130,13 @@ metadata/_edit_use_anchors_ = true
 [node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer2" unique_id=2037838483]
 layout_mode = 2
 offset_transform_enabled = true
-offset_transform_position = Vector2(15.05, 35.96)
+offset_transform_position = Vector2(24.555, 31)
 offset_transform_rotation = -0.050614547
 offset_transform_pivot = Vector2(0.5, 0.5)
 theme_override_constants/outline_size = 16
 theme_override_fonts/normal_font = ExtResource("3_w8uqo")
 theme_override_font_sizes/normal_font_size = 32
-text = "REALLY COOL GAME NAME TITLE"
+text = "FIVE MUNCHES AT THE BAKERY"
 fit_content = true
 scroll_active = false
 
