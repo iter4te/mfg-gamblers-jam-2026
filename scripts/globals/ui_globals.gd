@@ -2,4 +2,4 @@ extends Node
 
 
 var shakeNextCamera = false
-var currentTriggeredPanel: Control
+var currentTriggeredPopUp: UiPopUp

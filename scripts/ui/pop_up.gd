@@ -5,14 +5,23 @@ var lerpSize = 0.0
 var lerpTarget = 1.0
 @onready var rect := $MarginContainer/ColorRect
 
+func refresh_popups() -> void:
+	if UiGlobals.currentTriggeredPopUp != null and UiGlobals.currentTriggeredPopUp != self:
+		UiGlobals.currentTriggeredPopUp.close_popup()
+		UiGlobals.currentTriggeredPopUp = self
+	else:
+		UiGlobals.currentTriggeredPopUp = self
+
 func _ready() -> void:
 	offset_transform_enabled = true
+	refresh_popups()
 
 func close_popup() -> void:
 	lerpTarget = 0.0
 
 func reopen_popup() -> void:
 	lerpTarget = 1.0
+	refresh_popups()
 
 func _process(delta: float) -> void:
 	if lerpTarget <= 0.0 and lerpSize <= 0.001:

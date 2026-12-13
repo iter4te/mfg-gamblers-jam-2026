@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://clmr62ccp418u"]
+[gd_scene format=3 uid="uid://chex5f85x140r"]
 
 [ext_resource type="Script" uid="uid://bt44u3lsqukh5" path="res://scripts/ui/pop_up.gd" id="1_t24f8"]
 [ext_resource type="FontFile" uid="uid://duaohtvlvqgov" path="res://assets/fonts/m6x11plus.ttf" id="2_pw8ft"]
@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://b5p2rrv72kkr6" path="res://assets/art/foggo.png" id="9_vtshr"]
 [ext_resource type="Texture2D" uid="uid://ewn0esj2kx7k" path="res://assets/art/Flayer .png" id="10_hc2hd"]
 [ext_resource type="Texture2D" uid="uid://b3jfohtn64e3u" path="res://assets/art/Yeah  Or.png" id="11_j123b"]
+[ext_resource type="FontFile" uid="uid://cbal72iicwyr0" path="res://assets/fonts/Redaction_50/Redaction50-Regular.ttf" id="4_ntxjn"]
 
 [node name="CreditsPopup" type="Control" unique_id=981636409]
 layout_mode = 3
@@ -34,7 +35,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=1777483760]
-custom_minimum_size = Vector2(600, 400)
+custom_minimum_size = Vector2(600, 500)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -58,7 +59,8 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("2_pw8ft")
 theme_override_font_sizes/normal_font_size = 32
-text = "Credits!"
+bbcode_enabled = true
+text = "[wave]Credits"
 horizontal_alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/ColorRect/MarginContainer" unique_id=541379117]
@@ -72,7 +74,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="VSplitContainer" type="VSplitContainer" parent="MarginContainer/ColorRect/MarginContainer/MarginContainer" unique_id=1985549353]
 layout_mode = 2
-split_offsets = PackedInt32Array(20, 76, 296)
+split_offsets = PackedInt32Array(20, 76, 186, 218)
 split_offset = 20
 metadata/_edit_use_anchors_ = true
 
@@ -82,7 +84,7 @@ size_flags_vertical = 0
 theme_override_fonts/normal_font = ExtResource("2_pw8ft")
 theme_override_font_sizes/normal_font_size = 19
 bbcode_enabled = true
-text = "Font m6x11 used in UIs from: [wave]https://managore.itch.io/m6x11"
+text = "Font m6x11 from: [wave]https://managore.itch.io/m6x11"
 fit_content = true
 autowrap_mode = 0
 
@@ -96,11 +98,21 @@ uri = "https://managore.itch.io/m6x11"
 
 [node name="RichTextLabel3" type="RichTextLabel" parent="MarginContainer/ColorRect/MarginContainer/MarginContainer/VSplitContainer" unique_id=899418197]
 layout_mode = 2
-size_flags_vertical = 0
+size_flags_vertical = 4
 theme_override_fonts/normal_font = ExtResource("3_h8gja")
 theme_override_font_sizes/normal_font_size = 11
 bbcode_enabled = true
-text = "Font Tokyo Matcha used in UIs from: [wave]https://www.dafont.com/es/tokyo-matcha.font"
+text = "Font Tokyo Matcha from: [wave]https://www.dafont.com/es/tokyo-matcha.font"
+fit_content = true
+autowrap_mode = 0
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="MarginContainer/ColorRect/MarginContainer/MarginContainer/VSplitContainer" unique_id=1873107998]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/normal_font = ExtResource("4_ntxjn")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "Font Redaction 50 from: [wave]https://fonts.google.com/specimen/Redaction+50"
 fit_content = true
 autowrap_mode = 0
 
@@ -131,7 +143,7 @@ uri = "https://freesound.org/people/reidmangan/sounds/49023/"
 
 [node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/ColorRect/MarginContainer/MarginContainer/VSplitContainer" unique_id=911645877]
 layout_mode = 2
-size_flags_vertical = 0
+size_flags_vertical = 8
 theme_override_fonts/normal_font = ExtResource("2_pw8ft")
 theme_override_font_sizes/normal_font_size = 19
 bbcode_enabled = true
