@@ -192,7 +192,7 @@ packedScene = ExtResource("18_rtmth")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=167800482]
 stream = ExtResource("15_tqags")
-volume_db = -20.0
+volume_db = -7.218
 autoplay = true
 
 [node name="Butterdog" type="Sprite2D" parent="." unique_id=1756990333]

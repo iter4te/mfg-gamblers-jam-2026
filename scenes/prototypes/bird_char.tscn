@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://deu4y6cf1h3rs"]
 
-[ext_resource type="Script" path="res://scripts/prototypes/bird/chunky_bird.gd" id="1_m6kj3"]
 [ext_resource type="Texture2D" uid="uid://usnnt8mxt13x" path="res://assets/art/birb.png" id="3_3b666"]
 [ext_resource type="Script" uid="uid://brcc53akicbyt" path="res://scripts/vfx/shakeable_camera.gd" id="3_v1k01"]
 [ext_resource type="AudioStream" uid="uid://diposm5gj5ifr" path="res://assets/sounds/boing.mp3" id="4_3b666"]
@@ -73,7 +72,6 @@ animations = [{
 }]
 
 [node name="MainChar" type="CharacterBody2D" unique_id=821698827]
-script = ExtResource("1_m6kj3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=886206859]
 shape = SubResource("CircleShape2D_46ayh")
