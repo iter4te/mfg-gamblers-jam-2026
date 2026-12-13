@@ -92,8 +92,7 @@ scale = Vector2(11.035714, 11.035715)
 texture = ExtResource("11_c0gn3")
 
 [node name="Tree14" type="Sprite2D" parent="Trees" unique_id=247633228]
-z_index = -2
-position = Vector2(18067, -479)
+position = Vector2(18197, -479.00003)
 scale = Vector2(11.035714, 11.035715)
 texture = ExtResource("8_erkku")
 

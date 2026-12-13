@@ -6,7 +6,7 @@ var dialogue = [
 	"Nothing happened... press harder?",
 	"listen. I ate an entire bakery. I am a circle now.",
 	"gravity wins. you are the pipes now. do the work for me >:c",
-	"use up and down arrow keys to move the pipes! Play around for a bit, then press space to end tutorial."
+	"use up and down arrow keys to move the vertical pipes and use left and right arrow keys to move the horizontal pipes! Play around for a bit, then press space to end tutorial."
 ]
 var index = 0;
 # Called when the node enters the scene tree for the first time.
