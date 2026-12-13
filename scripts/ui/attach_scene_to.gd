@@ -32,3 +32,15 @@ func _on_credits_pressed() -> void:
 	
 	lastScene = packedScene.instantiate()
 	target.add_child(lastScene)
+
+
+func _on_rich_text_button_pressed() -> void:
+	if lastScene != null:
+		if lastScene.lerpTarget <= 0.0:
+			lastScene.reopen_popup()
+		else:
+			lastScene.close_popup()
+		return
+	
+	lastScene = packedScene.instantiate()
+	target.add_child(lastScene)

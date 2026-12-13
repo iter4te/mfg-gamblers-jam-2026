@@ -6,7 +6,10 @@
 [ext_resource type="TileSet" uid="uid://bq5a02ia32q4d" path="res://resources/main_tile_set.tres" id="2_ojqrr"]
 [ext_resource type="PackedScene" uid="uid://bh1j7qbkd56k2" path="res://scenes/interactables/checkpoint.tscn" id="5_8lk3y"]
 [ext_resource type="PackedScene" uid="uid://w3ghb8wggajf" path="res://scenes/prototypes/pipe.tscn" id="5_tkkka"]
+[ext_resource type="PackedScene" uid="uid://dfkp6uaxmvk3y" path="res://scenes/ui/rich_text_button.tscn" id="6_413c4"]
+[ext_resource type="Script" uid="uid://cxbqqdvrq7ta" path="res://scripts/ui/attach_scene_to.gd" id="7_5ru7i"]
 [ext_resource type="PackedScene" uid="uid://hesngg3jqhoj" path="res://scenes/bakery.tscn" id="7_8lk3y"]
+[ext_resource type="PackedScene" uid="uid://clmr62ccp418u" path="res://scenes/ui/settings_popup.tscn" id="8_44ape"]
 [ext_resource type="AudioStream" uid="uid://c0xjc1kolvjyc" path="res://assets/music/piano/3.mp3" id="8_63vgv"]
 [ext_resource type="Texture2D" uid="uid://d1jdbsbisvpe4" path="res://assets/art/tree_3.png" id="8_erkku"]
 [ext_resource type="Texture2D" uid="uid://x7tuxne8lufv" path="res://assets/art/tree_0.png" id="9_63vgv"]
@@ -89,6 +92,7 @@ scale = Vector2(11.035714, 11.035715)
 texture = ExtResource("11_c0gn3")
 
 [node name="Tree14" type="Sprite2D" parent="Trees" unique_id=247633228]
+z_index = -2
 position = Vector2(18067, -479)
 scale = Vector2(11.035714, 11.035715)
 texture = ExtResource("8_erkku")
@@ -141,6 +145,43 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 script = ExtResource("1_fke1l")
 
+[node name="CanvasLayer3" type="CanvasLayer" parent="." unique_id=872919396]
+
+[node name="Control" type="Control" parent="CanvasLayer3" unique_id=1710337096]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="RichTextButton" parent="CanvasLayer3/Control" unique_id=1476401096 instance=ExtResource("6_413c4")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_bottom = 0.0
+offset_left = -70.0
+offset_bottom = 50.0
+grow_horizontal = 0
+grow_vertical = 1
+text = "[wave freq=5 amp=10]Settings"
+
+[node name="Node" type="Node" parent="CanvasLayer3/Control/RichTextButton" unique_id=193802526 node_paths=PackedStringArray("target")]
+script = ExtResource("7_5ru7i")
+target = NodePath("../../MarginContainer")
+packedScene = ExtResource("8_44ape")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer3/Control" unique_id=1116705696]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
 [node name="Clouds" type="Parallax2D" parent="." unique_id=792959650]
 
 [node name="MainChar" parent="." unique_id=821698827 instance=ExtResource("1_v3uhd")]
@@ -154,6 +195,7 @@ tile_set = ExtResource("2_ojqrr")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1097444897]
 stream = ExtResource("8_63vgv")
+volume_db = -20.0
 autoplay = true
 bus = &"Music"
 script = ExtResource("9_g2oho")
@@ -394,6 +436,7 @@ position = Vector2(10048, 324)
 position = Vector2(12850, 65)
 
 [node name="Checkpoint5" parent="Checkpoints" unique_id=851838748 instance=ExtResource("5_8lk3y")]
+z_index = -1
 position = Vector2(18063, -68)
 
 [node name="BouncyPlatforms" type="Node2D" parent="." unique_id=136360232]
@@ -404,3 +447,5 @@ scale = Vector2(0.24000001, 0.24000001)
 
 [node name="Bakery" parent="." unique_id=1980744928 instance=ExtResource("7_8lk3y")]
 position = Vector2(20587, -127)
+
+[connection signal="pressed" from="CanvasLayer3/Control/RichTextButton" to="CanvasLayer3/Control/RichTextButton/Node" method="_on_rich_text_button_pressed"]

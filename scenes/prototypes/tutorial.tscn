@@ -100,7 +100,13 @@ position = Vector2(427.5, 485.25)
 scale = Vector2(5.66, 2.1499999)
 texture = ExtResource("2_iy5h6")
 
-[node name="pipe" parent="." unique_id=1365967967 instance=ExtResource("2_7r5le")]
+[node name="pipe2" parent="." unique_id=1365967967 instance=ExtResource("2_7r5le")]
+position = Vector2(107, 68)
+rotation = 1.5707964
+moveDirection = 0
+maxDirection = 250.0
+
+[node name="pipe" parent="." unique_id=1586427755 instance=ExtResource("2_7r5le")]
 position = Vector2(798, 761)
 
 [node name="BirdSprite" type="AnimatedSprite2D" parent="." unique_id=863725316]
@@ -136,5 +142,6 @@ max_polyphony = 4
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1607736917]
 stream = ExtResource("10_surbh")
+volume_db = -20.0
 autoplay = true
 bus = &"Music"

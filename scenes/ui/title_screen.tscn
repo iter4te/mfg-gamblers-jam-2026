@@ -134,14 +134,10 @@ tube_way = 0
 maxDirection = 100.0
 
 [node name="MainChar" parent="Background" unique_id=821698827 instance=ExtResource("5_jsbfx")]
-visible = false
 position = Vector2(729, 451.99997)
 scale = Vector2(0.99999994, 1)
 autoMove = false
 disableCamera = true
-
-[node name="Label" parent="Background/MainChar/CanvasLayer" parent_id_path=PackedInt32Array(821698827, 1724714919) index="0" unique_id=105968670]
-visible = false
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=601486236]
 layout_mode = 0
