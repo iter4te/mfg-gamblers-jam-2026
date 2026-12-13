@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://c2yjsllviubmq" path="res://scenes/interactables/button.tscn" id="11_uwuvu"]
 [ext_resource type="PackedScene" uid="uid://c3q3hhvbnu303" path="res://scenes/interactables/pipe.tscn" id="12_uwuvu"]
 [ext_resource type="PackedScene" uid="uid://dvulebuyxayhj" path="res://scenes/interactables/movable_platform.tscn" id="13_rigvv"]
-[ext_resource type="Texture2D" uid="uid://ct3ydkdno83er" path="res://assets/textures/gameplay/ball_pointer.png" id="14_u0aev"]
+[ext_resource type="Texture2D" uid="uid://ct3ydkdno83er" path="res://assets/textures/placeholder/ball_pointer.png" id="14_u0aev"]
 [ext_resource type="Texture2D" uid="uid://dunmwu1wfos5i" path="res://assets/art/Pins/Pin_1_V1.png" id="14_u8p0h"]
 [ext_resource type="Texture2D" uid="uid://bm13071xjij8w" path="res://assets/art/cloud.png" id="15_yck5j"]
 [ext_resource type="Script" uid="uid://takjnopwb5jp" path="res://scripts/cloud.gd" id="16_aejmn"]

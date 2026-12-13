@@ -14,6 +14,7 @@ enum TUBE_way{
 @onready var collision_shape_2d: CollisionShape2D = $StaticBody2D/CollisionShape2D
 
 @export var tube_way:TUBE_way = TUBE_way.BOTH
+@export var isVariant = false
 
 
 func _process(_delta: float) -> void:

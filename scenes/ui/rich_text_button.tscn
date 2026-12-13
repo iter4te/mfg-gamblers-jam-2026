@@ -3,15 +3,17 @@
 [ext_resource type="Script" uid="uid://bylbna216xahd" path="res://scripts/ui/rich_text/rich_text_button.gd" id="1_hry2e"]
 [ext_resource type="Texture2D" uid="uid://r2jqmt7c4uu5" path="res://assets/textures/ui/button_test.png" id="2_2xp01"]
 
-[node name="MarginContainer" type="MarginContainer" unique_id=1476401096]
+[node name="RichTextButton" type="MarginContainer" unique_id=1476401096]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
+mouse_filter = 2
 script = ExtResource("1_hry2e")
 buttonPadding = Vector4i(4, 2, 4, 2)
+fontSize = null
 
 [node name="Button" type="Button" parent="." unique_id=571163896]
 layout_mode = 2
@@ -44,4 +46,6 @@ patch_margin_top = 25
 patch_margin_right = 25
 patch_margin_bottom = 25
 
-[connection signal="gui_input" from="Button" to="." method="_on_button_gui_input"]
+[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="Button" to="." method="_on_button_button_up"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

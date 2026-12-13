@@ -8,6 +8,7 @@ const JUMP_VELOCITY = -400.0
 @onready var birdSprite: AnimatedSprite2D = $BirdSprite
 
 @onready var audioPlayer: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var camera: Camera2D = $Camera2D
 @onready var bounceRaycast: RayCast2D = $BounceRaycast
 @onready var noUpSquishingRay: RayCast2D = $NoUpSquishing
 @onready var noDownSquishingRay: RayCast2D = $NoDownSquishing
@@ -16,10 +17,15 @@ const JUMP_VELOCITY = -400.0
 @export var autoMove = true
 @export var maxFallHeightUntilReset = 800
 @export var rollFramesAmount: int = 8
+@export var disableCamera = false
 
 @onready var startingPoint: Vector2 = position
+
+var movedDistance = 0.0
+
 var checkpoint = startingPoint
 
+var prevPos: Vector2
 var prevVelocity: Vector2 = Vector2.ZERO
 var prevAccel: Vector2 = Vector2.ZERO
 
@@ -67,15 +73,25 @@ func _physics_process(delta: float) -> void:
 	
 	if prevVelocity.y > velocity.y and prevVelocity.y > 100 and is_on_floor():
 		thump()
+	
+	if prevPos == null:
+		prevPos = position
+	
+	movedDistance += position.x - prevPos.x
+	
+	prevPos = position
 	prevVelocity = velocity
 	prevAccel = acceleration
 
 
 func _process(_delta: float) -> void:
-	var rads = -deg_to_rad(startingPoint.x - position.x)
+	var rads = -deg_to_rad(movedDistance)
 	
 	sprite.rotation = rads
-	birdSprite.frame = ceili(rads * 1.5) % (rollFramesAmount - 1)
+	birdSprite.frame = -ceili(rads * (rollFramesAmount * 0.5)) % (rollFramesAmount - 1)
+	
+	if disableCamera and camera != null and not camera.is_queued_for_deletion():
+		camera.queue_free()
 
 func thump() -> void:
 	UiGlobals.shakeNextCamera = true

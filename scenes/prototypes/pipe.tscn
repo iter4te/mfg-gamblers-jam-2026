@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://w3ghb8wggajf"]
 
-[ext_resource type="Script" path="res://scripts/prototypes/bird/pipe2.gd" id="1_2qm73"]
+[ext_resource type="Script" uid="uid://buonbtealhu08" path="res://scripts/interactables/pipe2.gd" id="1_2qm73"]
 [ext_resource type="Texture2D" uid="uid://bl450ip7ttgo2" path="res://assets/art/tube.png" id="2_2qm73"]
 [ext_resource type="Script" uid="uid://dq68yh24lmam" path="res://scripts/modules/button_interactable_module.gd" id="3_ui415"]
 
