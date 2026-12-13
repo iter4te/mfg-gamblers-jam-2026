@@ -85,7 +85,7 @@ layout_mode = 0
 offset_left = -1.0
 offset_top = 436.0
 offset_right = 1153.0
-offset_bottom = 1092.0
+offset_bottom = 654.0
 color = Color(0.59866345, 0.82183486, 0.48550028, 1)
 
 [node name="Dialogue" type="Sprite2D" parent="." unique_id=1481060369]
