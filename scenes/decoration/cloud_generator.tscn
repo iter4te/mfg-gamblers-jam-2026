@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://decnoantb8p5"]
 
 [ext_resource type="Script" uid="uid://cugj0750e4c7j" path="res://scripts/decoration/cloud_generator.gd" id="1_e3gbj"]
-[ext_resource type="PackedScene" uid="uid://dul76i0ip8s0c" path="res://scenes/decoration/froggoCloud.tscn" id="2_ai7bs"]
+[ext_resource type="PackedScene" uid="uid://dul76i0ip8s0c" path="res://scenes/decoration/froggo_cloud.tscn" id="2_ai7bs"]
 
 [node name="Node2D" type="Node2D" unique_id=178207214]
 script = ExtResource("1_e3gbj")

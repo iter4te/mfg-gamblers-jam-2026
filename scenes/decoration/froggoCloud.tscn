@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://dul76i0ip8s0c"]
-
-[ext_resource type="Texture2D" uid="uid://bm13071xjij8w" path="res://assets/art/cloud.png" id="1_age3u"]
-[ext_resource type="Script" uid="uid://takjnopwb5jp" path="res://scripts/cloud.gd" id="2_5mf6t"]
-
-[node name="FroggoCloud" type="Sprite2D" unique_id=833071867]
-texture = ExtResource("1_age3u")
-script = ExtResource("2_5mf6t")

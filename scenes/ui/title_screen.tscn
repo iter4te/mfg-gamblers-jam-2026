@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://gedxfdgyr5rl"]
 
-[ext_resource type="PackedScene" uid="uid://dul76i0ip8s0c" path="res://scenes/decoration/froggoCloud.tscn" id="1_a4ium"]
+[ext_resource type="PackedScene" uid="uid://dul76i0ip8s0c" path="res://scenes/decoration/froggo_cloud.tscn" id="1_a4ium"]
 [ext_resource type="PackedScene" uid="uid://fwmubn5bmkqn" path="res://scenes/ui/spiked_band.tscn" id="1_eb34j"]
 [ext_resource type="Texture2D" uid="uid://dmna0e518878v" path="res://assets/textures/ui/improvised sun.png" id="1_g5qcc"]
 [ext_resource type="PackedScene" uid="uid://decnoantb8p5" path="res://scenes/decoration/cloud_generator.tscn" id="1_r23qo"]
@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://bn8myj7lgn5va" path="res://scenes/bird/bird_char.tscn" id="5_jsbfx"]
 [ext_resource type="PackedScene" uid="uid://c3q3hhvbnu303" path="res://scenes/interactables/pipe.tscn" id="6_7oraf"]
 [ext_resource type="Texture2D" uid="uid://ctyhg0qcycbbp" path="res://assets/art/uglydude.png" id="7_lddph"]
+[ext_resource type="Script" uid="uid://crpk8rfpn5w0h" path="res://scripts/ui/tutorial_button.gd" id="13_5p4sa"]
+[ext_resource type="PackedScene" uid="uid://cgcfoawn5k8mn" path="res://scenes/modules/black_screen_transition.tscn" id="14_tqags"]
 
 [node name="Control" type="Control" unique_id=1939833860]
 layout_mode = 3
@@ -128,20 +130,34 @@ size_flags_vertical = 4
 custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 
-[node name="RichTextButton" parent="MarginContainer2/MarginContainer/VBoxContainer" unique_id=1476401096 instance=ExtResource("2_aqpy5")]
+[node name="Play" parent="MarginContainer2/MarginContainer/VBoxContainer" unique_id=1476401096 instance=ExtResource("2_aqpy5")]
 layout_mode = 2
 text = "[wave freq=5 amp=10]Play"
 fontSize = 32
 font = ExtResource("4_a4ium")
 
-[node name="RichTextButton2" parent="MarginContainer2/MarginContainer/VBoxContainer" unique_id=1363882969 instance=ExtResource("2_aqpy5")]
+[node name="Tutorial" parent="MarginContainer2/MarginContainer/VBoxContainer" unique_id=1117816738 instance=ExtResource("2_aqpy5")]
+layout_mode = 2
+text = "[wave freq=5 amp=10]Tutorial"
+fontSize = 32
+font = ExtResource("4_a4ium")
+
+[node name="Node" type="Node" parent="MarginContainer2/MarginContainer/VBoxContainer/Tutorial" unique_id=1970776366]
+script = ExtResource("13_5p4sa")
+
+[node name="Transition" parent="MarginContainer2/MarginContainer/VBoxContainer/Tutorial/Node" unique_id=386179954 instance=ExtResource("14_tqags")]
+
+[node name="Settings" parent="MarginContainer2/MarginContainer/VBoxContainer" unique_id=1363882969 instance=ExtResource("2_aqpy5")]
 layout_mode = 2
 text = "[wave freq=5 amp=10]Settings"
 fontSize = 32
 font = ExtResource("4_a4ium")
 
-[node name="RichTextButton3" parent="MarginContainer2/MarginContainer/VBoxContainer" unique_id=1653896501 instance=ExtResource("2_aqpy5")]
+[node name="Credits" parent="MarginContainer2/MarginContainer/VBoxContainer" unique_id=1653896501 instance=ExtResource("2_aqpy5")]
 layout_mode = 2
 text = "[wave freq=5 amp=10]Credits!"
 fontSize = 32
 font = ExtResource("4_a4ium")
+
+[connection signal="button_down" from="MarginContainer2/MarginContainer/VBoxContainer/Tutorial" to="MarginContainer2/MarginContainer/VBoxContainer/Tutorial/Node" method="_on_tutorial_button_down"]
+[connection signal="end_transition" from="MarginContainer2/MarginContainer/VBoxContainer/Tutorial/Node/Transition" to="MarginContainer2/MarginContainer/VBoxContainer/Tutorial/Node" method="_on_transition_end_transition"]

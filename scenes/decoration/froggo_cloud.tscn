@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dul76i0ip8s0c"]
+
+[ext_resource type="Script" uid="uid://takjnopwb5jp" path="res://scripts/cloud.gd" id="1_f715e"]
+[ext_resource type="Texture2D" uid="uid://bm13071xjij8w" path="res://assets/art/cloud.png" id="2_74den"]
+[ext_resource type="Texture2D" uid="uid://dftqyxkg114q" path="res://assets/art/cloud2.png" id="3_1hci8"]
+
+[node name="FroggoCloud" type="Node2D" unique_id=488834472]
+script = ExtResource("1_f715e")
+
+[node name="Variant0" type="Sprite2D" parent="." unique_id=190278032]
+visible = false
+texture = ExtResource("2_74den")
+
+[node name="Variant1" type="Sprite2D" parent="." unique_id=1867882208]
+visible = false
+texture = ExtResource("3_1hci8")

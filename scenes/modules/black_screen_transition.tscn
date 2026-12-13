@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cgcfoawn5k8mn"]
+
+[ext_resource type="Script" uid="uid://dpvngsnpfscl" path="res://scripts/ui/black_screen_transition.gd" id="1_y382n"]
+[ext_resource type="AudioStream" uid="uid://egy28jk3osmx" path="res://assets/sounds/generic_spotlight.ogg" id="2_y7ttb"]
+
+[node name="Transition" type="Node" unique_id=386179954]
+script = ExtResource("1_y382n")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1087142958]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1251152372]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Timer" type="Timer" parent="." unique_id=1033879348]
+wait_time = 1.5999999999999999
+one_shot = true
+ignore_time_scale = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=337174912]
+stream = ExtResource("2_y7ttb")
+volume_db = -20.0
+max_polyphony = 4
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

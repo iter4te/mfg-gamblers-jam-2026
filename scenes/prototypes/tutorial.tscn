@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://hq4p54dsu67o"]
 
+[ext_resource type="Script" uid="uid://bl82ymvwr6fce" path="res://scripts/ui/tutorial.gd" id="1_f0fpa"]
 [ext_resource type="PackedScene" uid="uid://c3q3hhvbnu303" path="res://scenes/interactables/pipe.tscn" id="2_7r5le"]
 [ext_resource type="Texture2D" uid="uid://usnnt8mxt13x" path="res://assets/art/birb.png" id="2_oivws"]
 [ext_resource type="Script" uid="uid://dqvq1ead3bqf7" path="res://scripts/bird/tutorialdialogue.gd" id="3_oivws"]
+[ext_resource type="AudioStream" uid="uid://egy28jk3osmx" path="res://assets/sounds/generic_spotlight.ogg" id="5_btf85"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3b666"]
 atlas = ExtResource("2_oivws")
@@ -69,6 +71,7 @@ animations = [{
 }]
 
 [node name="Tutorial" type="Node2D" unique_id=1948842773]
+script = ExtResource("1_f0fpa")
 
 [node name="pipe" parent="." unique_id=1365967967 instance=ExtResource("2_7r5le")]
 position = Vector2(798, 761)
@@ -88,3 +91,11 @@ offset_bottom = 637.0
 theme_override_font_sizes/normal_font_size = 34
 text = "Hey its me. The bird. Go on, press space and make me fly."
 script = ExtResource("3_oivws")
+
+[node name="Intro" type="Node" parent="." unique_id=562702738]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Intro" unique_id=1541360686]
+stream = ExtResource("5_btf85")
+volume_db = -20.0
+pitch_scale = 1.2
+max_polyphony = 4
