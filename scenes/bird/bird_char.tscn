@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dou4pecca3mj4" path="res://assets/art/teto_thumbs up.png" id="7_ago4s"]
 [ext_resource type="PackedScene" uid="uid://dbiykqdbev1x6" path="res://scenes/confetti.tscn" id="8_xpg7v"]
 [ext_resource type="AudioStream" uid="uid://d2jef0i8fh32q" path="res://assets/music/piano/2.mp3" id="9_285fa"]
+[ext_resource type="AudioStream" uid="uid://d236b4lmpye2h" path="res://assets/sounds/fnaf kids cheering.ogg" id="10_ragm8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_46ayh"]
 radius = 110.0
@@ -164,25 +165,38 @@ texture = ExtResource("7_ago4s")
 
 [node name="Confetti" parent="CanvasLayer" unique_id=2056076067 instance=ExtResource("8_xpg7v")]
 position = Vector2(577, 585)
+script = null
 
 [node name="Confetti2" parent="CanvasLayer" unique_id=1111124365 instance=ExtResource("8_xpg7v")]
 position = Vector2(212, 574)
+script = null
 
 [node name="Confetti3" parent="CanvasLayer" unique_id=544849440 instance=ExtResource("8_xpg7v")]
 position = Vector2(117, 331)
+script = null
 
 [node name="Confetti4" parent="CanvasLayer" unique_id=838723501 instance=ExtResource("8_xpg7v")]
 position = Vector2(261, 88)
+script = null
 
 [node name="Confetti5" parent="CanvasLayer" unique_id=1898120198 instance=ExtResource("8_xpg7v")]
 position = Vector2(618, 88)
+script = null
 
 [node name="Confetti6" parent="CanvasLayer" unique_id=15069604 instance=ExtResource("8_xpg7v")]
 position = Vector2(994, 206)
+script = null
 
 [node name="Confetti7" parent="CanvasLayer" unique_id=1435050777 instance=ExtResource("8_xpg7v")]
 position = Vector2(998, 529)
+script = null
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=724172429]
 stream = ExtResource("9_285fa")
+volume_db = -20.0
+bus = &"Music"
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=2000299482]
+stream = ExtResource("10_ragm8")
+volume_db = -15.0
 bus = &"Music"

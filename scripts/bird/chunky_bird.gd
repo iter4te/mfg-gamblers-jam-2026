@@ -146,3 +146,4 @@ func end():
 	$CanvasLayer/Confetti7.trigger_confetti()
 	Global.stop_music.emit()
 	$AudioStreamPlayer.play()
+	$AudioStreamPlayer2.play()
