@@ -1,5 +1,6 @@
 extends RichTextLabel
 @onready var label: RichTextLabel = self
+@onready var thump: AudioStreamPlayer = $Thump 
 var dialogue = [
 	"Hey its me. The bird. Go on, press space and make me fly.",
 	"Nothing happened... press harder?",
@@ -23,4 +24,5 @@ func nextdialogue():
 func _unhandled_input(event):
 	if event is InputEventKey and event.keycode == KEY_SPACE:
 		if event.pressed and not event.is_echo():
+			thump.play()
 			nextdialogue();

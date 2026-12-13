@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dqvq1ead3bqf7" path="res://scripts/bird/tutorialdialogue.gd" id="3_oivws"]
 [ext_resource type="AudioStream" uid="uid://egy28jk3osmx" path="res://assets/sounds/generic_spotlight.ogg" id="5_btf85"]
 [ext_resource type="FontFile" uid="uid://cbal72iicwyr0" path="res://assets/fonts/Redaction_50/Redaction50-Regular.ttf" id="5_iy5h6"]
+[ext_resource type="AudioStream" uid="uid://beuxhe83b6ki5" path="res://assets/sounds/thump.ogg" id="7_ncbdr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3b666"]
 atlas = ExtResource("2_oivws")
@@ -113,6 +114,9 @@ theme_override_fonts/normal_font = ExtResource("5_iy5h6")
 theme_override_font_sizes/normal_font_size = 34
 text = "Hey its me. The bird. Go on, press space and make me fly."
 script = ExtResource("3_oivws")
+
+[node name="Thump" type="AudioStreamPlayer" parent="RichTextLabel" unique_id=2106649394]
+stream = ExtResource("7_ncbdr")
 
 [node name="Intro" type="Node" parent="." unique_id=562702738]
 
