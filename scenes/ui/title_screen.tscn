@@ -187,6 +187,7 @@ font = ExtResource("4_a4ium")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=167800482]
 stream = ExtResource("15_tqags")
 autoplay = true
+
 [node name="Butterdog" type="Sprite2D" parent="." unique_id=1756990333]
 position = Vector2(2794, 290)
 texture = ExtResource("18_jqmgk")
