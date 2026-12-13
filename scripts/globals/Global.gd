@@ -4,6 +4,8 @@ extends Node
 #move its contents elsewhere for better organization,
 #feel free to do so.
 
+signal stop_music
+
 var musicVolume = 1.0
 var sfxVolume = 1.0
 var screenShakes = true

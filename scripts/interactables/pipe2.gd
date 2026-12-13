@@ -17,6 +17,7 @@ enum TUBE_way{
 @export var isVariant = false
 
 
+
 func _process(_delta: float) -> void:
 	if tube_way == TUBE_way.BOTH:
 		tube_up.show()

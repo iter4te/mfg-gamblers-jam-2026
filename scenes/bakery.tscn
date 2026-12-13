@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://hesngg3jqhoj"]
+
+[ext_resource type="Texture2D" uid="uid://ccp7owuuko8yx" path="res://assets/art/no-backg.png" id="1_7c2hd"]
+[ext_resource type="Script" uid="uid://drnnev24fddxu" path="res://scenes/bakery.gd" id="1_lcg4g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cv8fk"]
+size = Vector2(413, 250)
+
+[node name="Bakery" type="Area2D" unique_id=1980744928]
+script = ExtResource("1_lcg4g")
+
+[node name="NoBackg" type="Sprite2D" parent="." unique_id=480780156]
+position = Vector2(-6, -206)
+texture = ExtResource("1_7c2hd")
+hframes = 3
+frame = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1753401624]
+position = Vector2(-6.5, -124)
+shape = SubResource("RectangleShape2D_cv8fk")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

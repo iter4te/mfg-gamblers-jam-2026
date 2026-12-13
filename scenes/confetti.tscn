@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://b0gsbbwbgb4ho"]
+
+[ext_resource type="Script" uid="uid://dnk3alva6a3ru" path="res://scenes/conffeti.gd" id="1_e2yl1"]
+
+[sub_resource type="Curve" id="Curve_aquda"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0.008474581, 161.06197), 0.0, 0.0, 0, 0, Vector2(0.84745765, -12.389374), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_46ayh"]
+_data = [Vector2(0.7711865, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Confetti" type="Node2D" unique_id=2056076067]
+script = ExtResource("1_e2yl1")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=2025920741]
+emitting = false
+amount = 32
+lifetime = 10.0
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+lifetime_randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 11.25
+direction = Vector2(0, -1)
+gravity = Vector2(0, 150)
+initial_velocity_min = 111.11
+initial_velocity_max = 178.57
+angular_velocity_max = 59.1
+linear_accel_curve = SubResource("Curve_aquda")
+radial_accel_min = 15.08
+radial_accel_max = 15.08
+damping_min = 57.844
+damping_max = 57.844
+angle_min = -90.0
+angle_max = 90.0
+scale_amount_min = 3.12
+scale_amount_max = 3.97
+scale_amount_curve = SubResource("Curve_46ayh")
+color = Color(1, 0, 0.19215687, 1)
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="." unique_id=459057679]
+emitting = false
+amount = 32
+lifetime = 10.0
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+lifetime_randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 11.25
+direction = Vector2(0, -1)
+gravity = Vector2(0, 150)
+initial_velocity_min = 111.11
+initial_velocity_max = 178.57
+angular_velocity_max = 59.1
+linear_accel_curve = SubResource("Curve_aquda")
+radial_accel_min = 15.08
+radial_accel_max = 15.08
+damping_min = 57.844
+damping_max = 57.844
+angle_min = -90.0
+angle_max = 90.0
+scale_amount_min = 3.12
+scale_amount_max = 3.97
+scale_amount_curve = SubResource("Curve_46ayh")
+color = Color(0.16078432, 1, 0.29803923, 1)
+
+[node name="CPUParticles2D3" type="CPUParticles2D" parent="." unique_id=1619972007]
+emitting = false
+amount = 32
+lifetime = 10.0
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+lifetime_randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 11.25
+direction = Vector2(0, -1)
+gravity = Vector2(0, 150)
+initial_velocity_min = 111.11
+initial_velocity_max = 178.57
+angular_velocity_max = 59.1
+linear_accel_curve = SubResource("Curve_aquda")
+radial_accel_min = 15.08
+radial_accel_max = 15.08
+damping_min = 57.844
+damping_max = 57.844
+angle_min = -90.0
+angle_max = 90.0
+scale_amount_min = 3.12
+scale_amount_max = 3.97
+scale_amount_curve = SubResource("Curve_46ayh")
+color = Color(0.47554916, 0.18001878, 0.72072107, 1)
+
+[node name="CPUParticles2D4" type="CPUParticles2D" parent="." unique_id=31870502]
+emitting = false
+amount = 32
+lifetime = 10.0
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+lifetime_randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 11.25
+direction = Vector2(0, -1)
+gravity = Vector2(0, 150)
+initial_velocity_min = 111.11
+initial_velocity_max = 178.57
+angular_velocity_max = 59.1
+linear_accel_curve = SubResource("Curve_aquda")
+radial_accel_min = 15.08
+radial_accel_max = 15.08
+damping_min = 57.844
+damping_max = 57.844
+angle_min = -90.0
+angle_max = 90.0
+scale_amount_min = 3.12
+scale_amount_max = 3.97
+scale_amount_curve = SubResource("Curve_46ayh")
+color = Color(0.8766884, 0.059684508, 0.53886116, 1)
+
+[node name="CPUParticles2D5" type="CPUParticles2D" parent="." unique_id=2070744249]
+emitting = false
+amount = 32
+lifetime = 10.0
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+lifetime_randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 11.25
+direction = Vector2(0, -1)
+gravity = Vector2(0, 150)
+initial_velocity_min = 111.11
+initial_velocity_max = 178.57
+angular_velocity_max = 59.1
+linear_accel_curve = SubResource("Curve_aquda")
+radial_accel_min = 15.08
+radial_accel_max = 15.08
+damping_min = 57.844
+damping_max = 57.844
+angle_min = -90.0
+angle_max = 90.0
+scale_amount_min = 3.12
+scale_amount_max = 3.97
+scale_amount_curve = SubResource("Curve_46ayh")
+color = Color(0.7962156, 0.25052136, 0, 1)

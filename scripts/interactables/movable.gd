@@ -6,7 +6,7 @@ enum MoveDirection {
 	HORIZONTAL,
 	VERTICAL
 }
-
+@export var is_reversed := false
 @export var moveDirection = MoveDirection.VERTICAL
 @export var maxDirection = 350.0
 @export var moveSpeed = 300.0
@@ -61,7 +61,11 @@ func _physics_process(delta: float) -> void:
 		velocity.x += direction * moveSpeed * delta
 	
 	
-	position = (position + velocity).clamp(Vector2(startingPos.x - maxDirection, startingPos.y - maxDirection), Vector2(startingPos.x + maxDirection, startingPos.y + maxDirection))
+	if !is_reversed:
+		position = (position + velocity).clamp(Vector2(startingPos.x - maxDirection, startingPos.y - maxDirection), Vector2(startingPos.x + maxDirection, startingPos.y + maxDirection))
+	else:
+		position = (position - velocity).clamp(Vector2(startingPos.x - maxDirection, startingPos.y - maxDirection), Vector2(startingPos.x + maxDirection, startingPos.y + maxDirection))
+
 	if position.x <= startingPos.x - maxDirection or position.x >= startingPos.x + maxDirection:
 		velocity.x = 0.0
 	if position.y <= startingPos.y - maxDirection or position.y >= startingPos.y + maxDirection:

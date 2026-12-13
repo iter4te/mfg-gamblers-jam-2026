@@ -4,6 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://8syyxyed6mu4" path="res://assets/textures/placeholder/teto plush.png" id="2_v1k01"]
 [ext_resource type="Script" uid="uid://brcc53akicbyt" path="res://scripts/vfx/shakeable_camera.gd" id="3_v1k01"]
 [ext_resource type="Texture2D" uid="uid://dg6o4xywwttx4" path="res://assets/textures/birb_2_electric_boogaloo.png" id="4_43uc7"]
+[ext_resource type="FontFile" uid="uid://bp4smb2wqacbe" path="res://assets/fonts/Redaction_50/Redaction50-Bold.ttf" id="5_6jvwc"]
+[ext_resource type="Texture2D" uid="uid://cuues4e3ilkwe" path="res://assets/art/you_did.png" id="6_pihqk"]
+[ext_resource type="Texture2D" uid="uid://dou4pecca3mj4" path="res://assets/art/teto_thumbs up.png" id="7_ago4s"]
+[ext_resource type="PackedScene" uid="uid://b0gsbbwbgb4ho" path="res://scenes/confetti.tscn" id="8_xpg7v"]
+[ext_resource type="AudioStream" uid="uid://d2jef0i8fh32q" path="res://assets/music/piano/2.mp3" id="9_285fa"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_46ayh"]
 radius = 110.0
@@ -72,6 +77,11 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="LabelSettings" id="LabelSettings_cv8fk"]
+font = ExtResource("5_6jvwc")
+font_size = 32
+font_color = Color(0.8555041, 0.96084255, 0.42671108, 1)
+
 [node name="MainChar" type="CharacterBody2D" unique_id=821698827]
 script = ExtResource("1_m6kj3")
 
@@ -84,7 +94,7 @@ texture = ExtResource("2_v1k01")
 shape = SubResource("CircleShape2D_46ayh")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=846878518]
-position = Vector2(0, -424)
+position = Vector2(0, -259.93)
 zoom = Vector2(0.45, 0.45)
 script = ExtResource("3_v1k01")
 maxShakeStrength = 70.0
@@ -94,6 +104,16 @@ max_polyphony = 32
 bus = &"SFX"
 
 [node name="BounceRaycast" type="RayCast2D" parent="." unique_id=39572066]
+target_position = Vector2(0, 145)
+
+[node name="BounceRaycast2" type="RayCast2D" parent="." unique_id=1637900949]
+unique_name_in_owner = true
+position = Vector2(70, 0)
+target_position = Vector2(0, 145)
+
+[node name="BounceRaycast3" type="RayCast2D" parent="." unique_id=947387491]
+unique_name_in_owner = true
+position = Vector2(-73, 0)
 target_position = Vector2(0, 145)
 
 [node name="NoUpSquishing" type="RayCast2D" parent="." unique_id=562732443]
@@ -110,3 +130,41 @@ sprite_frames = SubResource("SpriteFrames_j40oy")
 autoplay = "default"
 frame_progress = 0.29674575
 speed_scale = 1.5
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1724714919]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=105968670]
+offset_right = 443.0
+offset_bottom = 53.0
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "Return To Checkpoint: R"
+label_settings = SubResource("LabelSettings_cv8fk")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=967800172]
+visible = false
+custom_minimum_size = Vector2(1155, 650)
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("6_pihqk")
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer" unique_id=836515984]
+visible = false
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 180.0
+offset_top = 393.0
+offset_right = 680.0
+offset_bottom = 393.0
+grow_vertical = 2
+scale = Vector2(1.5538555, 0.38768074)
+mouse_filter = 2
+texture = ExtResource("7_ago4s")
+
+[node name="Confetti" parent="CanvasLayer" unique_id=2056076067 instance=ExtResource("8_xpg7v")]
+position = Vector2(577, 585)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=724172429]
+stream = ExtResource("9_285fa")
+bus = &"Music"

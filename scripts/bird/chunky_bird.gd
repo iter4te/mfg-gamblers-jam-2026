@@ -31,10 +31,10 @@ var prevAccel: Vector2 = Vector2.ZERO
 
 var isOnMovablePlatform = false
 
+
 func _physics_process(delta: float) -> void:
-	if position.y > maxFallHeightUntilReset:
+	if position.y > maxFallHeightUntilReset or Input.is_action_just_pressed("restart"):
 		goToCheckpoint()
-	
 	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -52,6 +52,38 @@ func _physics_process(delta: float) -> void:
 		
 		if bounceRaycast.get_collider() is MovablePlatform:
 			var platform: MovablePlatform = bounceRaycast.get_collider()
+			platform.canMove = true
+			isOnMovablePlatform = true
+			direction = 0
+			
+			if platform.is_valid_movement(ceil(inputDir)):
+				direction = inputDir
+		else:
+			isOnMovablePlatform = false
+	elif %BounceRaycast2.is_colliding():
+		if %BounceRaycast2.get_collider() is BouncyPlatform and prevVelocity.y > 0.0:
+			velocity.y = prevVelocity.y * -1
+			var platform: BouncyPlatform = %BounceRaycast2.get_collider()
+			platform.doBoing(self)
+		
+		if %BounceRaycast2.get_collider() is MovablePlatform:
+			var platform: MovablePlatform = %BounceRaycast2.get_collider()
+			platform.canMove = true
+			isOnMovablePlatform = true
+			direction = 0
+			
+			if platform.is_valid_movement(ceil(inputDir)):
+				direction = inputDir
+		else:
+			isOnMovablePlatform = false
+	elif %BounceRaycast3.is_colliding():
+		if %BounceRaycast3.get_collider() is BouncyPlatform and prevVelocity.y > 0.0:
+			velocity.y = prevVelocity.y * -1
+			var platform: BouncyPlatform = %BounceRaycast3.get_collider()
+			platform.doBoing(self)
+		
+		if %BounceRaycast3.get_collider() is MovablePlatform:
+			var platform: MovablePlatform = %BounceRaycast3.get_collider()
 			platform.canMove = true
 			isOnMovablePlatform = true
 			direction = 0
@@ -101,3 +133,10 @@ func thump() -> void:
 
 func goToCheckpoint() -> void:
 	position = checkpoint
+
+func end():
+	$CanvasLayer/TextureRect.show()
+	$CanvasLayer/TextureRect2.show()
+	$CanvasLayer/Confetti.trigger_confetti()
+	Global.stop_music.emit()
+	$AudioStreamPlayer.play()

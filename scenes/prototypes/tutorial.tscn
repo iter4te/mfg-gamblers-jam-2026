@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://egy28jk3osmx" path="res://assets/sounds/generic_spotlight.ogg" id="5_btf85"]
 [ext_resource type="FontFile" uid="uid://cbal72iicwyr0" path="res://assets/fonts/Redaction_50/Redaction50-Regular.ttf" id="5_iy5h6"]
 [ext_resource type="AudioStream" uid="uid://beuxhe83b6ki5" path="res://assets/sounds/thump.ogg" id="7_ncbdr"]
+[ext_resource type="AudioStream" uid="uid://m6ule0a5g2fl" path="res://assets/music/piano/1.mp3" id="10_surbh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3b666"]
 atlas = ExtResource("2_oivws")
@@ -132,3 +133,8 @@ stream = ExtResource("5_btf85")
 volume_db = -20.0
 pitch_scale = 1.2
 max_polyphony = 4
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1607736917]
+stream = ExtResource("10_surbh")
+autoplay = true
+bus = &"Music"

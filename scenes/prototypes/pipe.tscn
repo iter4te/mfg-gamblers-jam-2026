@@ -10,6 +10,7 @@ size = Vector2(44, 613)
 [node name="Node2D" type="Node2D" unique_id=1365967967]
 scale = Vector2(1.7691677, 1.0188596)
 script = ExtResource("1_2qm73")
+is_reversed = null
 
 [node name="tube up" type="Node2D" parent="." unique_id=966068909]
 

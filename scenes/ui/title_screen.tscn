@@ -140,6 +140,9 @@ scale = Vector2(0.99999994, 1)
 autoMove = false
 disableCamera = true
 
+[node name="Label" parent="Background/MainChar/CanvasLayer" parent_id_path=PackedInt32Array(821698827, 1724714919) index="0" unique_id=105968670]
+visible = false
+
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=601486236]
 layout_mode = 0
 offset_left = -5.9548683
@@ -257,3 +260,5 @@ texture = ExtResource("18_jqmgk")
 [connection signal="button_down" from="MarginContainer2/MarginContainer/VBoxContainer/Settings" to="MarginContainer2/MarginContainer/VBoxContainer/Settings/Node" method="_on_settings_button_down"]
 [connection signal="pressed" from="MarginContainer2/MarginContainer/VBoxContainer/Settings" to="MarginContainer2/MarginContainer/VBoxContainer/Settings/Node" method="_on_settings_pressed"]
 [connection signal="pressed" from="MarginContainer2/MarginContainer/VBoxContainer/Credits" to="MarginContainer2/MarginContainer/VBoxContainer/Credits/Node" method="_on_credits_pressed"]
+
+[editable path="Background/MainChar"]
