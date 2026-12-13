@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://crpk8rfpn5w0h" path="res://scripts/ui/tutorial_button.gd" id="13_5p4sa"]
 [ext_resource type="Script" uid="uid://clfgqa21athcu" path="res://scripts/ui/play_transition.gd" id="13_tqags"]
 [ext_resource type="PackedScene" uid="uid://cgcfoawn5k8mn" path="res://scenes/modules/black_screen_transition.tscn" id="14_tqags"]
+[ext_resource type="AudioStream" uid="uid://ded5118gvs8gl" path="res://assets/music/piano/4.mp3" id="15_tqags"]
 [ext_resource type="Script" uid="uid://cxbqqdvrq7ta" path="res://scripts/ui/attach_scene_to.gd" id="16_to824"]
 [ext_resource type="PackedScene" uid="uid://t5xst30pi3id" path="res://scenes/ui/pop_up.tscn" id="17_y77df"]
 
@@ -181,6 +182,10 @@ layout_mode = 2
 text = "[wave freq=5 amp=10]Credits!"
 fontSize = 32
 font = ExtResource("4_a4ium")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=167800482]
+stream = ExtResource("15_tqags")
+autoplay = true
 
 [connection signal="button_down" from="MarginContainer2/MarginContainer/VBoxContainer/Play" to="MarginContainer2/MarginContainer/VBoxContainer/Play/Node" method="_on_play_button_down"]
 [connection signal="button_down" from="MarginContainer2/MarginContainer/VBoxContainer/Tutorial" to="MarginContainer2/MarginContainer/VBoxContainer/Tutorial/Node" method="_on_tutorial_button_down"]
