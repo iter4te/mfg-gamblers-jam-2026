@@ -118,6 +118,7 @@ offset_bottom = 673.0
 theme_override_colors/default_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
 theme_override_fonts/normal_font = ExtResource("5_iy5h6")
 theme_override_font_sizes/normal_font_size = 34
+bbcode_enabled = true
 text = "Hey its me. The bird. Go on, press space and make me fly."
 script = ExtResource("3_oivws")
 

@@ -11,7 +11,6 @@
 [ext_resource type="TileSet" uid="uid://bq5a02ia32q4d" path="res://resources/main_tile_set.tres" id="4_aqu7r"]
 [ext_resource type="PackedScene" uid="uid://bn8myj7lgn5va" path="res://scenes/bird/bird_char.tscn" id="5_jsbfx"]
 [ext_resource type="PackedScene" uid="uid://c3q3hhvbnu303" path="res://scenes/interactables/pipe.tscn" id="6_7oraf"]
-[ext_resource type="Texture2D" uid="uid://cusm4huaxegel" path="res://assets/art/highqualitybirb.png" id="7_7avnr"]
 [ext_resource type="Texture2D" uid="uid://ctyhg0qcycbbp" path="res://assets/art/uglydude.png" id="7_lddph"]
 [ext_resource type="Script" uid="uid://crpk8rfpn5w0h" path="res://scripts/ui/tutorial_button.gd" id="13_5p4sa"]
 [ext_resource type="Script" uid="uid://clfgqa21athcu" path="res://scripts/ui/play_transition.gd" id="13_tqags"]
@@ -54,7 +53,7 @@ color = Color(0.17254902, 0.654902, 0.83137256, 1)
 [node name="Background" type="Node2D" parent="." unique_id=2030121807]
 
 [node name="ImprovisedSun" type="Sprite2D" parent="Background" unique_id=46774241]
-position = Vector2(278, 3)
+position = Vector2(324, 31)
 texture = ExtResource("1_g5qcc")
 
 [node name="Cloud Generator" parent="Background" unique_id=178207214 instance=ExtResource("1_r23qo")]

@@ -16,6 +16,10 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://assets/art/icon.svg"
 <<<<<<<HEADrun/main_scene="uid://gedxfdgyr5rl"
 
+[audio]
+
+buses/default_bus_layout="uid://chsi7ho30iyw5"
+
 [autoload]
 
 DialogueTimingRules="*uid://dq1qgnpoowvgw"
