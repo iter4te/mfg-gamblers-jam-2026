@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dbiykqdbev1x6"]
 
-[ext_resource type="Script" uid="uid://dnk3alva6a3ru" path="res://scenes/conffeti.gd" id="1_e2yl1"]
+[ext_resource type="Script" uid="uid://c7kmoh1xoyaf1" path="res://scenes/conffeti.gd" id="1_e2yl1"]
 
 [sub_resource type="Curve" id="Curve_aquda"]
 _limits = [-200.0, 200.0, 0.0, 1.0]

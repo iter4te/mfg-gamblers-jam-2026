@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://csygs8c004jjp"]
 
-[ext_resource type="Script" path="res://scripts/prototypes/bird/checkpoint.gd" id="1_41v4y"]
+[ext_resource type="Script" uid="uid://dg3corovdww4x" path="res://scripts/interactables/checkpoint.gd" id="1_41v4y"]
 [ext_resource type="Texture2D" uid="uid://cvifl5enr8524" path="res://assets/art/checkpoin.png" id="2_byno3"]
+[ext_resource type="PackedScene" uid="uid://dbiykqdbev1x6" path="res://scenes/confetti.tscn" id="3_p0ut8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_46ayh"]
 size = Vector2(156, 150)
@@ -19,5 +20,7 @@ shape = SubResource("RectangleShape2D_46ayh")
 modulate = Color(1, 1, 1, 0.48235294)
 scale = Vector2(0.70535713, 0.66964287)
 texture = ExtResource("2_byno3")
+
+[node name="Confetti" parent="." unique_id=2056076067 instance=ExtResource("3_p0ut8")]
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

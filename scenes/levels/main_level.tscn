@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://ba5j7s4473gth" path="res://scenes/levels/audio_stream_player.gd" id="9_g2oho"]
 [ext_resource type="Texture2D" uid="uid://dfd8l50p8b6rx" path="res://assets/art/tree_2.png" id="10_g2oho"]
 [ext_resource type="Texture2D" uid="uid://bp82t154f0xls" path="res://assets/art/tree_1.png" id="11_c0gn3"]
+[ext_resource type="PackedScene" uid="uid://decnoantb8p5" path="res://scenes/decoration/cloud_generator.tscn" id="17_5ru7i"]
 
 [node name="MainLevel" type="Node2D" unique_id=254997917]
 
@@ -446,5 +447,9 @@ scale = Vector2(0.24000001, 0.24000001)
 
 [node name="Bakery" parent="." unique_id=1980744928 instance=ExtResource("7_8lk3y")]
 position = Vector2(20587, -127)
+
+[node name="Node2D" parent="." unique_id=178207214 instance=ExtResource("17_5ru7i")]
+position = Vector2(1076, -1061)
+randomCloudChange = 0.835
 
 [connection signal="pressed" from="CanvasLayer3/Control/RichTextButton" to="CanvasLayer3/Control/RichTextButton/Node" method="_on_rich_text_button_pressed"]
