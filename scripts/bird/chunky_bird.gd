@@ -88,7 +88,7 @@ func _process(_delta: float) -> void:
 	var rads = -deg_to_rad(movedDistance)
 	
 	sprite.rotation = rads
-	birdSprite.frame = -ceili(rads * (rollFramesAmount * 0.5)) % (rollFramesAmount - 1)
+	birdSprite.frame = -ceili(rads * (rollFramesAmount * 0.15)) % (rollFramesAmount - 1)
 	
 	if disableCamera and camera != null and not camera.is_queued_for_deletion():
 		camera.queue_free()

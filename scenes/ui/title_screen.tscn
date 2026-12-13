@@ -13,7 +13,10 @@
 [ext_resource type="PackedScene" uid="uid://c3q3hhvbnu303" path="res://scenes/interactables/pipe.tscn" id="6_7oraf"]
 [ext_resource type="Texture2D" uid="uid://ctyhg0qcycbbp" path="res://assets/art/uglydude.png" id="7_lddph"]
 [ext_resource type="Script" uid="uid://crpk8rfpn5w0h" path="res://scripts/ui/tutorial_button.gd" id="13_5p4sa"]
+[ext_resource type="Script" uid="uid://clfgqa21athcu" path="res://scripts/ui/play_transition.gd" id="13_tqags"]
 [ext_resource type="PackedScene" uid="uid://cgcfoawn5k8mn" path="res://scenes/modules/black_screen_transition.tscn" id="14_tqags"]
+[ext_resource type="Script" uid="uid://cxbqqdvrq7ta" path="res://scripts/ui/attach_scene_to.gd" id="16_to824"]
+[ext_resource type="PackedScene" uid="uid://t5xst30pi3id" path="res://scenes/ui/pop_up.tscn" id="17_y77df"]
 
 [node name="Control" type="Control" unique_id=1939833860]
 layout_mode = 3
@@ -22,6 +25,18 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1647142682]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1104596969]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2092048044]
 layout_mode = 1
@@ -136,6 +151,9 @@ text = "[wave freq=5 amp=10]Play"
 fontSize = 32
 font = ExtResource("4_a4ium")
 
+[node name="Node" type="Node" parent="MarginContainer2/MarginContainer/VBoxContainer/Play" unique_id=1145858508]
+script = ExtResource("13_tqags")
+
 [node name="Tutorial" parent="MarginContainer2/MarginContainer/VBoxContainer" unique_id=1117816738 instance=ExtResource("2_aqpy5")]
 layout_mode = 2
 text = "[wave freq=5 amp=10]Tutorial"
@@ -145,7 +163,7 @@ font = ExtResource("4_a4ium")
 [node name="Node" type="Node" parent="MarginContainer2/MarginContainer/VBoxContainer/Tutorial" unique_id=1970776366]
 script = ExtResource("13_5p4sa")
 
-[node name="Transition" parent="MarginContainer2/MarginContainer/VBoxContainer/Tutorial/Node" unique_id=386179954 instance=ExtResource("14_tqags")]
+[node name="Transition" parent="MarginContainer2/MarginContainer/VBoxContainer/Tutorial/Node" unique_id=349635524 instance=ExtResource("14_tqags")]
 
 [node name="Settings" parent="MarginContainer2/MarginContainer/VBoxContainer" unique_id=1363882969 instance=ExtResource("2_aqpy5")]
 layout_mode = 2
@@ -153,11 +171,20 @@ text = "[wave freq=5 amp=10]Settings"
 fontSize = 32
 font = ExtResource("4_a4ium")
 
+[node name="Node" type="Node" parent="MarginContainer2/MarginContainer/VBoxContainer/Settings" unique_id=1638766625 node_paths=PackedStringArray("target")]
+script = ExtResource("16_to824")
+target = NodePath("../../../..")
+packedScene = ExtResource("17_y77df")
+
 [node name="Credits" parent="MarginContainer2/MarginContainer/VBoxContainer" unique_id=1653896501 instance=ExtResource("2_aqpy5")]
 layout_mode = 2
 text = "[wave freq=5 amp=10]Credits!"
 fontSize = 32
 font = ExtResource("4_a4ium")
 
+[connection signal="button_down" from="MarginContainer2/MarginContainer/VBoxContainer/Play" to="MarginContainer2/MarginContainer/VBoxContainer/Play/Node" method="_on_play_button_down"]
 [connection signal="button_down" from="MarginContainer2/MarginContainer/VBoxContainer/Tutorial" to="MarginContainer2/MarginContainer/VBoxContainer/Tutorial/Node" method="_on_tutorial_button_down"]
+[connection signal="pressed" from="MarginContainer2/MarginContainer/VBoxContainer/Tutorial" to="MarginContainer2/MarginContainer/VBoxContainer/Tutorial/Node" method="_on_tutorial_pressed"]
 [connection signal="end_transition" from="MarginContainer2/MarginContainer/VBoxContainer/Tutorial/Node/Transition" to="MarginContainer2/MarginContainer/VBoxContainer/Tutorial/Node" method="_on_transition_end_transition"]
+[connection signal="button_down" from="MarginContainer2/MarginContainer/VBoxContainer/Settings" to="MarginContainer2/MarginContainer/VBoxContainer/Settings/Node" method="_on_settings_button_down"]
+[connection signal="pressed" from="MarginContainer2/MarginContainer/VBoxContainer/Settings" to="MarginContainer2/MarginContainer/VBoxContainer/Settings/Node" method="_on_settings_pressed"]

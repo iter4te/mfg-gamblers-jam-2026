@@ -61,16 +61,6 @@ func _pressed():
 	pressed.emit()
 	resizeLerp = 0.96
 
-func _on_button_pressed() -> void:
-	_pressed()
-
-func _on_button_button_up() -> void:
-	_button_up()
-
-
-func _on_button_button_down() -> void:
-	_button_down()
-
 func _process(delta: float):
 	container_override("margin_left", buttonPadding.x)
 	container_override("margin_top", buttonPadding.y)

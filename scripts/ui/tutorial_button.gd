@@ -2,7 +2,7 @@ extends Node
 
 
 @onready var transitionNode: BlackScreenTransitionModule = $Transition
-@onready var targetScene: PackedScene = preload("uid://hq4p54dsu67o")
+@export var targetScene: PackedScene = preload("uid://hq4p54dsu67o")
 
 
 func _on_transition_end_transition() -> void:
@@ -10,4 +10,8 @@ func _on_transition_end_transition() -> void:
 
 
 func _on_tutorial_button_down() -> void:
+	pass
+
+
+func _on_tutorial_pressed() -> void:
 	transitionNode.trigger_transition()

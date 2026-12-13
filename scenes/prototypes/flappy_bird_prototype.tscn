@@ -212,7 +212,7 @@ position = Vector2(772, 64)
 shape = SubResource("RectangleShape2D_aquda")
 
 [node name="MainChar" parent="." unique_id=821698827 instance=ExtResource("5_p18kl")]
-position = Vector2(3811, -589)
+position = Vector2(7008, -1382)
 maxFallHeightUntilReset = 1600
 
 [node name="Area2D" type="Area2D" parent="." unique_id=669398538]

@@ -10,7 +10,11 @@ extends Node2D
 ]
 
 func _ready():
-	speed = randf_range(-50, 50)
+	var dir = true
+	if randi() % 2:
+		dir = false    
+	
+	speed = randf_range(35, 50) * -1 if not dir else 1.0
 	if forcedVariant != null:
 		return
 	
@@ -18,6 +22,10 @@ func _ready():
 	chosenVariant.show()
 
 func _process(delta):
+	if Engine.is_editor_hint():
+		return
+	
 	position.x += speed * delta
 	if position.x > get_viewport_rect().size.x + 200:
 		position.x = -200
+	

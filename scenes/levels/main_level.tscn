@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://gqkg7lmjjob5"]
 
+[ext_resource type="Script" uid="uid://c1ookcjy3ii3q" path="res://scripts/ui/maain_level_intro.gd" id="1_fke1l"]
 [ext_resource type="PackedScene" uid="uid://bn8myj7lgn5va" path="res://scenes/bird/bird_char.tscn" id="1_v3uhd"]
 [ext_resource type="TileSet" uid="uid://bq5a02ia32q4d" path="res://resources/main_tile_set.tres" id="2_ojqrr"]
 
@@ -25,6 +26,28 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.17254902, 0.654902, 0.83137256, 1)
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=669373955]
+layer = -1
+
+[node name="Control" type="Control" parent="CanvasLayer2" unique_id=344720601]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2/Control" unique_id=590796358]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("1_fke1l")
 
 [node name="Clouds" type="Parallax2D" parent="." unique_id=792959650]
 

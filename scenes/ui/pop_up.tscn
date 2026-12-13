@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://t5xst30pi3id"]
+
+[ext_resource type="Script" uid="uid://bt44u3lsqukh5" path="res://scripts/ui/pop_up.gd" id="1_mni7r"]
+
+[node name="PopUp" type="Control" unique_id=657640797]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_mni7r")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=478417785]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=883180884]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0, 0, 0, 1)
