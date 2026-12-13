@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://hq4p54dsu67o"]
 
 [ext_resource type="Script" uid="uid://bl82ymvwr6fce" path="res://scripts/ui/tutorial.gd" id="1_f0fpa"]
+[ext_resource type="Texture2D" uid="uid://ccp7owuuko8yx" path="res://assets/art/no-backg.png" id="2_2g0cu"]
 [ext_resource type="PackedScene" uid="uid://c3q3hhvbnu303" path="res://scenes/interactables/pipe.tscn" id="2_7r5le"]
 [ext_resource type="Texture2D" uid="uid://dtisxvm1qycmn" path="res://assets/art/dialogue.png" id="2_iy5h6"]
 [ext_resource type="Texture2D" uid="uid://usnnt8mxt13x" path="res://assets/art/birb.png" id="2_oivws"]
@@ -79,7 +80,7 @@ script = ExtResource("1_f0fpa")
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1726868773]
 offset_right = 1154.0
 offset_bottom = 656.0
-color = Color(0.5004574, 0.7824817, 0.9704142, 1)
+color = Color(0.5019608, 0.78431374, 0.96862745, 1)
 
 [node name="ColorRect" type="ColorRect" parent="ColorRect" unique_id=660761564]
 layout_mode = 0
@@ -88,6 +89,10 @@ offset_top = 436.0
 offset_right = 1153.0
 offset_bottom = 654.0
 color = Color(0.59866345, 0.82183486, 0.48550028, 1)
+
+[node name="NoBackg" type="Sprite2D" parent="." unique_id=1313666311]
+position = Vector2(551, 263)
+texture = ExtResource("2_2g0cu")
 
 [node name="Dialogue" type="Sprite2D" parent="." unique_id=1481060369]
 position = Vector2(427.5, 485.25)
@@ -98,6 +103,7 @@ texture = ExtResource("2_iy5h6")
 position = Vector2(798, 761)
 
 [node name="BirdSprite" type="AnimatedSprite2D" parent="." unique_id=863725316]
+visible = false
 position = Vector2(451, 365)
 scale = Vector2(4.7382817, 4.7382817)
 sprite_frames = SubResource("SpriteFrames_gicgf")

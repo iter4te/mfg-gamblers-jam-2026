@@ -12,6 +12,10 @@ func shakeCamera() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if not Global.screenShakes:
+		UiGlobals.shakeNextCamera = false
+		return
+	
 	if UiGlobals.shakeNextCamera:
 		shakeCamera()
 		UiGlobals.shakeNextCamera = false

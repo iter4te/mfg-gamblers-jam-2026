@@ -24,3 +24,4 @@ shape = SubResource("RectangleShape2D_46ayh")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=208265172]
 stream = ExtResource("3_436oy")
+bus = &"SFX"
