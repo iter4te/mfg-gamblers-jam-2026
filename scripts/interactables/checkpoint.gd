@@ -9,6 +9,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	
 	triggered = true
 	body.checkpoint = position
+	$Confetti.trigger_confetti()
 
 func _process(delta: float) -> void:
 	if not triggered:

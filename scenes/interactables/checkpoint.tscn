@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dg3corovdww4x" path="res://scripts/interactables/checkpoint.gd" id="1_41v4y"]
 [ext_resource type="Texture2D" uid="uid://dxpls1od4mkp4" path="res://assets/art/flag.png" id="2_2iwfj"]
+[ext_resource type="PackedScene" uid="uid://b0gsbbwbgb4ho" path="res://scenes/decoration/confetti.tscn" id="3_8nmd2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_46ayh"]
 size = Vector2(156, 150)
@@ -21,7 +22,7 @@ rotation = -0.31642896
 scale = Vector2(0.44505838, 0.4450585)
 texture = ExtResource("2_2iwfj")
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1764001866]
-emitting = false
+[node name="Confetti" parent="." unique_id=2056076067 instance=ExtResource("3_8nmd2")]
+position = Vector2(1, 74)
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
