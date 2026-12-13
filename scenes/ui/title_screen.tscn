@@ -18,6 +18,7 @@
 [ext_resource type="AudioStream" uid="uid://ded5118gvs8gl" path="res://assets/music/piano/4.mp3" id="15_tqags"]
 [ext_resource type="Script" uid="uid://cxbqqdvrq7ta" path="res://scripts/ui/attach_scene_to.gd" id="16_to824"]
 [ext_resource type="PackedScene" uid="uid://t5xst30pi3id" path="res://scenes/ui/pop_up.tscn" id="17_y77df"]
+[ext_resource type="Texture2D" uid="uid://m6p8p53meimi" path="res://assets/textures/memes/butterdog.jpg" id="18_jqmgk"]
 
 [node name="Control" type="Control" unique_id=1939833860]
 layout_mode = 3
@@ -186,6 +187,9 @@ font = ExtResource("4_a4ium")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=167800482]
 stream = ExtResource("15_tqags")
 autoplay = true
+[node name="Butterdog" type="Sprite2D" parent="." unique_id=1756990333]
+position = Vector2(2794, 290)
+texture = ExtResource("18_jqmgk")
 
 [connection signal="button_down" from="MarginContainer2/MarginContainer/VBoxContainer/Play" to="MarginContainer2/MarginContainer/VBoxContainer/Play/Node" method="_on_play_button_down"]
 [connection signal="button_down" from="MarginContainer2/MarginContainer/VBoxContainer/Tutorial" to="MarginContainer2/MarginContainer/VBoxContainer/Tutorial/Node" method="_on_tutorial_button_down"]

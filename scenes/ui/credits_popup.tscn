@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://clmr62ccp418u"]
+
+[ext_resource type="Script" uid="uid://bt44u3lsqukh5" path="res://scripts/ui/pop_up.gd" id="1_t24f8"]
+[ext_resource type="FontFile" uid="uid://duaohtvlvqgov" path="res://assets/fonts/m6x11plus.ttf" id="2_pw8ft"]
+[ext_resource type="FontFile" uid="uid://bq676cw8clrbs" path="res://assets/fonts/Tokyo Matcha.ttf" id="3_h8gja"]
+
+[node name="CreditsPopup" type="Control" unique_id=981636409]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t24f8")
+metadata/_custom_type_script = "uid://bt44u3lsqukh5"
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=219567123]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=1777483760]
+custom_minimum_size = Vector2(600, 400)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/ColorRect" unique_id=244737592]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+metadata/_edit_use_anchors_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/ColorRect/MarginContainer" unique_id=1179161236]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_pw8ft")
+theme_override_font_sizes/normal_font_size = 32
+text = "Credits!"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/ColorRect/MarginContainer" unique_id=541379117]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+metadata/_edit_use_anchors_ = true
+
+[node name="VSplitContainer" type="VSplitContainer" parent="MarginContainer/ColorRect/MarginContainer/MarginContainer" unique_id=1985549353]
+layout_mode = 2
+split_offsets = PackedInt32Array(0, 32, 304)
+metadata/_edit_use_anchors_ = true
+
+[node name="SoundCredits" type="RichTextLabel" parent="MarginContainer/ColorRect/MarginContainer/MarginContainer/VSplitContainer" unique_id=1796916497]
+layout_mode = 2
+bbcode_enabled = true
+text = "Spotlight sound from: [wave]https://freesound.org/people/reidmangan/sounds/49023/"
+fit_content = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/ColorRect/MarginContainer/MarginContainer/VSplitContainer" unique_id=1421026872]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_pw8ft")
+theme_override_font_sizes/normal_font_size = 19
+bbcode_enabled = true
+text = "Font m6x11 used in UIs from: [wave]https://managore.itch.io/m6x11"
+fit_content = true
+autowrap_mode = 0
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/ColorRect/MarginContainer/MarginContainer/VSplitContainer" unique_id=1181953634]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("3_h8gja")
+theme_override_font_sizes/normal_font_size = 11
+bbcode_enabled = true
+text = "Font Tokyo Matcha used in UIs from: [wave]https://www.dafont.com/es/tokyo-matcha.font"
+fit_content = true
+autowrap_mode = 0
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="MarginContainer/ColorRect/MarginContainer/MarginContainer/VSplitContainer" unique_id=899418197]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("3_h8gja")
+theme_override_font_sizes/normal_font_size = 11
+bbcode_enabled = true
+text = "Font Tokyo Matcha used in UIs from: [wave]https://www.dafont.com/es/tokyo-matcha.font"
+fit_content = true
+autowrap_mode = 0
