@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://hq4p54dsu67o"]
+
+[ext_resource type="PackedScene" uid="uid://c3q3hhvbnu303" path="res://scenes/interactables/pipe.tscn" id="2_7r5le"]
+[ext_resource type="Texture2D" uid="uid://usnnt8mxt13x" path="res://assets/art/birb.png" id="2_oivws"]
+[ext_resource type="Script" uid="uid://dqvq1ead3bqf7" path="res://scripts/bird/tutorialdialogue.gd" id="3_oivws"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3b666"]
+atlas = ExtResource("2_oivws")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7sdlj"]
+atlas = ExtResource("2_oivws")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r1pso"]
+atlas = ExtResource("2_oivws")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cqt4d"]
+atlas = ExtResource("2_oivws")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yvde0"]
+atlas = ExtResource("2_oivws")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1a8gw"]
+atlas = ExtResource("2_oivws")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nlui6"]
+atlas = ExtResource("2_oivws")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4a6ag"]
+atlas = ExtResource("2_oivws")
+region = Rect2(256, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gicgf"]
+animations = [{
+"frames": [{
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_3b666")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7sdlj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r1pso")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cqt4d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yvde0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1a8gw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nlui6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4a6ag")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Tutorial" type="Node2D" unique_id=1948842773]
+
+[node name="pipe" parent="." unique_id=1365967967 instance=ExtResource("2_7r5le")]
+position = Vector2(798, 761)
+
+[node name="BirdSprite" type="AnimatedSprite2D" parent="." unique_id=863725316]
+position = Vector2(451, 365)
+scale = Vector2(4.7382817, 4.7382817)
+sprite_frames = SubResource("SpriteFrames_gicgf")
+frame = 1
+speed_scale = 1.5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1077557385]
+offset_left = 7.0
+offset_top = 492.0
+offset_right = 1156.0
+offset_bottom = 637.0
+theme_override_font_sizes/normal_font_size = 34
+text = "Hey its me. The bird. Go on, press space and make me fly."
+script = ExtResource("3_oivws")

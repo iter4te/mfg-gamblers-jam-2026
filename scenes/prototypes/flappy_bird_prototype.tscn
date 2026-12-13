@@ -14,6 +14,9 @@
 [ext_resource type="PackedScene" uid="uid://dvulebuyxayhj" path="res://scenes/interactables/movable_platform.tscn" id="13_rigvv"]
 [ext_resource type="Texture2D" uid="uid://ct3ydkdno83er" path="res://assets/textures/gameplay/ball_pointer.png" id="14_u0aev"]
 [ext_resource type="Texture2D" uid="uid://dunmwu1wfos5i" path="res://assets/art/Pins/Pin_1_V1.png" id="14_u8p0h"]
+[ext_resource type="Texture2D" uid="uid://bm13071xjij8w" path="res://assets/art/cloud.png" id="15_yck5j"]
+[ext_resource type="Script" uid="uid://takjnopwb5jp" path="res://scripts/cloud.gd" id="16_aejmn"]
+[ext_resource type="Texture2D" uid="uid://dftqyxkg114q" path="res://assets/art/cloud2.png" id="17_aejmn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aquda"]
 size = Vector2(1696, 36)
@@ -349,6 +352,26 @@ maxTravelDistance = 1000.0
 position = Vector2(8082, -674)
 scale = Vector2(6.375002, 6.1093755)
 texture = ExtResource("14_u0aev")
+
+[node name="Cloud" type="Sprite2D" parent="." unique_id=886052778]
+position = Vector2(-89, -484)
+texture = ExtResource("15_yck5j")
+script = ExtResource("16_aejmn")
+
+[node name="Cloud2" type="Sprite2D" parent="." unique_id=911981706]
+position = Vector2(-215, -451)
+texture = ExtResource("17_aejmn")
+script = ExtResource("16_aejmn")
+
+[node name="Cloud3" type="Sprite2D" parent="." unique_id=350196492]
+position = Vector2(-214, -550)
+texture = ExtResource("15_yck5j")
+script = ExtResource("16_aejmn")
+
+[node name="Cloud4" type="Sprite2D" parent="." unique_id=1268857255]
+position = Vector2(-340, -517)
+texture = ExtResource("17_aejmn")
+script = ExtResource("16_aejmn")
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D2" to="Area2D2" method="_on_body_entered"]
