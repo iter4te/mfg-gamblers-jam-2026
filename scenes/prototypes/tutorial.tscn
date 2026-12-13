@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bl82ymvwr6fce" path="res://scripts/ui/tutorial.gd" id="1_f0fpa"]
 [ext_resource type="PackedScene" uid="uid://c3q3hhvbnu303" path="res://scenes/interactables/pipe.tscn" id="2_7r5le"]
+[ext_resource type="Texture2D" uid="uid://dtisxvm1qycmn" path="res://assets/art/dialogue.png" id="2_iy5h6"]
 [ext_resource type="Texture2D" uid="uid://usnnt8mxt13x" path="res://assets/art/birb.png" id="2_oivws"]
 [ext_resource type="Script" uid="uid://dqvq1ead3bqf7" path="res://scripts/bird/tutorialdialogue.gd" id="3_oivws"]
 [ext_resource type="AudioStream" uid="uid://egy28jk3osmx" path="res://assets/sounds/generic_spotlight.ogg" id="5_btf85"]
+[ext_resource type="FontFile" uid="uid://cbal72iicwyr0" path="res://assets/fonts/Redaction_50/Redaction50-Regular.ttf" id="5_iy5h6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3b666"]
 atlas = ExtResource("2_oivws")
@@ -73,6 +75,24 @@ animations = [{
 [node name="Tutorial" type="Node2D" unique_id=1948842773]
 script = ExtResource("1_f0fpa")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1726868773]
+offset_right = 1154.0
+offset_bottom = 656.0
+color = Color(0.5004574, 0.7824817, 0.9704142, 1)
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect" unique_id=660761564]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 436.0
+offset_right = 1153.0
+offset_bottom = 1092.0
+color = Color(0.59866345, 0.82183486, 0.48550028, 1)
+
+[node name="Dialogue" type="Sprite2D" parent="." unique_id=1481060369]
+position = Vector2(427.5, 485.25)
+scale = Vector2(5.66, 2.1499999)
+texture = ExtResource("2_iy5h6")
+
 [node name="pipe" parent="." unique_id=1365967967 instance=ExtResource("2_7r5le")]
 position = Vector2(798, 761)
 
@@ -84,10 +104,12 @@ frame = 1
 speed_scale = 1.5
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1077557385]
-offset_left = 7.0
-offset_top = 492.0
-offset_right = 1156.0
-offset_bottom = 637.0
+offset_left = 31.0
+offset_top = 528.0
+offset_right = 781.0
+offset_bottom = 673.0
+theme_override_colors/default_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+theme_override_fonts/normal_font = ExtResource("5_iy5h6")
 theme_override_font_sizes/normal_font_size = 34
 text = "Hey its me. The bird. Go on, press space and make me fly."
 script = ExtResource("3_oivws")
